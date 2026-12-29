@@ -1,0 +1,69 @@
+{
+  "base_codes_without_population": [],
+  "base_commune_count": 34746,
+  "formula": "100 * ((PMUN2025 / PMUN2019) ** (1/6) - 1)",
+  "growth_column": "growth_cagr_pct",
+  "invalid_growth_count": 6,
+  "invalid_population_codes": [
+    "55039",
+    "55050",
+    "55139",
+    "55189",
+    "55239",
+    "55307"
+  ],
+  "matched_commune_count": 34746,
+  "maximum_commune_growth_cagr_pct": 25.9921049895,
+  "median_commune_growth_cagr_pct": 0.06699278665,
+  "minimum_commune_growth_cagr_pct": -14.6415870189,
+  "missing_values": "Les communes sans population positive sur toute la période ou sans ligne INSEE ont une croissance vide et sont exclues lorsque le filtre est actif.",
+  "paris_aggregation": {
+    "method": "Somme des populations des 20 arrondissements avant calcul du CAGR.",
+    "source_codes": [
+      "75101",
+      "75102",
+      "75103",
+      "75104",
+      "75105",
+      "75106",
+      "75107",
+      "75108",
+      "75109",
+      "75110",
+      "75111",
+      "75112",
+      "75113",
+      "75114",
+      "75115",
+      "75116",
+      "75117",
+      "75118",
+      "75119",
+      "75120"
+    ],
+    "target_code": "75056"
+  },
+  "period": {
+    "end_year": 2025,
+    "interval_years": 6,
+    "population_columns": [
+      "PMUN2019",
+      "PMUN2020",
+      "PMUN2021",
+      "PMUN2022",
+      "PMUN2023",
+      "PMUN2024",
+      "PMUN2025"
+    ],
+    "start_year": 2019
+  },
+  "source": "data\\population_evolution\\raw\\base-pop-historiques-1876-2025.xlsx",
+  "source_rows": 34877,
+  "source_sha256": "8ed9ec67ba0796ed2f5a76c1b8d9934221ec27755ceae6a946c9453104de19d3",
+  "source_sheet": "pop_1876_2025",
+  "unmatched_by_reason": {
+    "non_metropolitan": 112
+  },
+  "unmatched_count": 112,
+  "valid_growth_count": 34740
+}

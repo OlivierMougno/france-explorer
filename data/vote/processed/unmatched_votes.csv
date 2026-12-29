@@ -1,0 +1,497 @@
+source_code;departement;libelle;reason
+1330;01;Ruffieu;no_commune_match
+2311;02;Filain;no_commune_match
+2899;02;Cormicy;no_commune_match
+8300;08;Le Mont-Dieu;no_commune_match
+9287;09;Senconac;no_commune_match
+14300;14;Gerrots;no_commune_match
+14513;14;Tessy-Bocage;no_commune_match
+14623;14;Saint-Martin-de-Fontenay;no_commune_match
+16147;16;Gardes-le-Pontaroux;no_commune_match
+16226;16;Montignac-Charente;no_commune_match
+16238;16;Moutonneau;no_commune_match
+17334;17;Saint-Georges-de-Longuepierre;no_commune_match
+19223;19;Saint-Martin-Sepert;no_commune_match
+19230;19;Saint-Pardoux-Corbier;no_commune_match
+22027;22;Le Cambout;no_commune_match
+22043;22;Coëtlogon;no_commune_match
+22200;22;Pléven;no_commune_match
+22309;22;Saint-Launeuc;no_commune_match
+23023;23;Blaudeix;no_commune_match
+25297;25;Le Gratteris;no_commune_match
+25303;25;Hauterive-la-Fresse;no_commune_match
+25347;25;La Longeville;no_commune_match
+25398;25;Montflovin;no_commune_match
+25533;25;Saraz;no_commune_match
+25620;25;Ville-du-Pont;no_commune_match
+26371;26;Véronne;no_commune_match
+28025;28;Barmainville;no_commune_match
+28276;28;Neuvy-en-Beauce;no_commune_match
+30094;30;Corbès;no_commune_match
+32067;32;Cabas-Loumassès;no_commune_match
+32260;32;Monbardon;no_commune_match
+32413;32;Sarcos;no_commune_match
+33409;33;Saint-Genis-du-Bois;no_commune_match
+34093;34;Dio-et-Valquières;no_commune_match
+39474;39;Sainte-Agnès;no_commune_match
+39548;39;Vaux-sur-Poligny;no_commune_match
+42072;42;La Côte-en-Couzan;no_commune_match
+42109;42;L'Hôpital-sous-Rochefort;no_commune_match
+42252;42;Saint-Laurent-Rochefort;no_commune_match
+44060;44;Ingrandes-le-Fresne-sur-Loire;no_commune_match
+46217;46;Pern;no_commune_match
+49144;49;Vallons-de-l'Erdre;no_commune_match
+51205;51;Dampierre-au-Temple;no_commune_match
+59070;59;Bermeries;no_commune_match
+61017;61;Les Authieux-du-Puits;no_commune_match
+61188;61;La Genevraie;no_commune_match
+61192;61;Godisson;no_commune_match
+61310;61;Nonant-le-Pin;no_commune_match
+62461;62;Huby-Saint-Leu;no_commune_match
+62549;62;Marconne;no_commune_match
+62743;62;Sainte-Austreberthe;no_commune_match
+63330;63;Saint-Cirgues-sur-Couze;no_commune_match
+70264;70;Georfans;no_commune_match
+70530;70;Vellechevreux-et-Courbenans;no_commune_match
+70557;70;Villefrancon;no_commune_match
+71131;71;Ciel;no_commune_match
+72287;72;Saint-Gervais-en-Belin;no_commune_match
+72298;72;Saint-Mars-de-Locquenay;no_commune_match
+76358;76;Le Héron;no_commune_match
+79060;79;Caunay;no_commune_match
+79180;79;Montalembert;no_commune_match
+79205;79;Pers;no_commune_match
+79212;79;Pliboux;no_commune_match
+80830;80;Yaucourt-Bussus;no_commune_match
+85021;85;La Bernardière;no_commune_match
+85233;85;Saint-Jean-de-Beugné;no_commune_match
+88393;88;Rollainville;no_commune_match
+93059;93;Pierrefitte-sur-Seine;no_commune_match
+97101;971;Les Abymes;non_metropolitan
+97102;971;Anse-Bertrand;non_metropolitan
+97103;971;Baie-Mahault;non_metropolitan
+97104;971;Baillif;non_metropolitan
+97105;971;Basse-Terre;non_metropolitan
+97106;971;Bouillante;non_metropolitan
+97107;971;Capesterre-Belle-Eau;non_metropolitan
+97108;971;Capesterre-de-Marie-Galante;non_metropolitan
+97109;971;Gourbeyre;non_metropolitan
+97110;971;La Désirade;non_metropolitan
+97111;971;Deshaies;non_metropolitan
+97112;971;Grand-Bourg;non_metropolitan
+97113;971;Le Gosier;non_metropolitan
+97114;971;Goyave;non_metropolitan
+97115;971;Lamentin;non_metropolitan
+97116;971;Morne-à-l'Eau;non_metropolitan
+97117;971;Le Moule;non_metropolitan
+97118;971;Petit-Bourg;non_metropolitan
+97119;971;Petit-Canal;non_metropolitan
+97120;971;Pointe-à-Pitre;non_metropolitan
+97121;971;Pointe-Noire;non_metropolitan
+97122;971;Port-Louis;non_metropolitan
+97124;971;Saint-Claude;non_metropolitan
+97125;971;Saint-François;non_metropolitan
+97126;971;Saint-Louis;non_metropolitan
+97128;971;Sainte-Anne;non_metropolitan
+97129;971;Sainte-Rose;non_metropolitan
+97130;971;Terre-de-Bas;non_metropolitan
+97131;971;Terre-de-Haut;non_metropolitan
+97132;971;Trois-Rivières;non_metropolitan
+97133;971;Vieux-Fort;non_metropolitan
+97134;971;Vieux-Habitants;non_metropolitan
+97201;972;L'Ajoupa-Bouillon;non_metropolitan
+97202;972;Les Anses-d'Arlet;non_metropolitan
+97203;972;Basse-Pointe;non_metropolitan
+97204;972;Le Carbet;non_metropolitan
+97205;972;Case-Pilote;non_metropolitan
+97206;972;Le Diamant;non_metropolitan
+97207;972;Ducos;non_metropolitan
+97208;972;Fonds-Saint-Denis;non_metropolitan
+97209;972;Fort-de-France;non_metropolitan
+97210;972;Le François;non_metropolitan
+97211;972;Grand'Rivière;non_metropolitan
+97212;972;Gros-Morne;non_metropolitan
+97213;972;Le Lamentin;non_metropolitan
+97214;972;Le Lorrain;non_metropolitan
+97215;972;Macouba;non_metropolitan
+97216;972;Le Marigot;non_metropolitan
+97217;972;Le Marin;non_metropolitan
+97218;972;Le Morne-Rouge;non_metropolitan
+97219;972;Le Prêcheur;non_metropolitan
+97220;972;Rivière-Pilote;non_metropolitan
+97221;972;Rivière-Salée;non_metropolitan
+97222;972;Le Robert;non_metropolitan
+97223;972;Saint-Esprit;non_metropolitan
+97224;972;Saint-Joseph;non_metropolitan
+97225;972;Saint-Pierre;non_metropolitan
+97226;972;Sainte-Anne;non_metropolitan
+97227;972;Sainte-Luce;non_metropolitan
+97228;972;Sainte-Marie;non_metropolitan
+97229;972;Schoelcher;non_metropolitan
+97230;972;La Trinité;non_metropolitan
+97231;972;Les Trois-Ilets;non_metropolitan
+97232;972;Le Vauclin;non_metropolitan
+97233;972;Le Morne-Vert;non_metropolitan
+97234;972;Bellefontaine;non_metropolitan
+97301;973;Régina;non_metropolitan
+97302;973;Cayenne;non_metropolitan
+97303;973;Iracoubo;non_metropolitan
+97304;973;Kourou;non_metropolitan
+97305;973;Macouria;non_metropolitan
+97306;973;Mana;non_metropolitan
+97307;973;Matoury;non_metropolitan
+97308;973;Saint-Georges;non_metropolitan
+97309;973;Remire-Montjoly;non_metropolitan
+97310;973;Roura;non_metropolitan
+97311;973;Saint-Laurent-du-Maroni;non_metropolitan
+97312;973;Sinnamary;non_metropolitan
+97313;973;Montsinéry-Tonnegrande;non_metropolitan
+97314;973;Ouanary;non_metropolitan
+97352;973;Saül;non_metropolitan
+97353;973;Maripasoula;non_metropolitan
+97356;973;Camopi;non_metropolitan
+97357;973;Grand-Santi;non_metropolitan
+97358;973;Saint-Elie;non_metropolitan
+97360;973;Apatou;non_metropolitan
+97361;973;Awala-Yalimapo;non_metropolitan
+97362;973;Papaichton;non_metropolitan
+97401;974;Les Avirons;non_metropolitan
+97402;974;Bras-Panon;non_metropolitan
+97403;974;Entre-Deux;non_metropolitan
+97404;974;L'Etang-Salé;non_metropolitan
+97405;974;Petite-Ile;non_metropolitan
+97406;974;La Plaine-des-Palmistes;non_metropolitan
+97407;974;Le Port;non_metropolitan
+97408;974;La Possession;non_metropolitan
+97409;974;Saint-André;non_metropolitan
+97410;974;Saint-Benoît;non_metropolitan
+97411;974;Saint-Denis;non_metropolitan
+97412;974;Saint-Joseph;non_metropolitan
+97413;974;Saint-Leu;non_metropolitan
+97414;974;Saint-Louis;non_metropolitan
+97415;974;Saint-Paul;non_metropolitan
+97416;974;Saint-Pierre;non_metropolitan
+97417;974;Saint-Philippe;non_metropolitan
+97418;974;Sainte-Marie;non_metropolitan
+97419;974;Sainte-Rose;non_metropolitan
+97420;974;Sainte-Suzanne;non_metropolitan
+97421;974;Salazie;non_metropolitan
+97422;974;Le Tampon;non_metropolitan
+97423;974;Les Trois-Bassins;non_metropolitan
+97424;974;Cilaos;non_metropolitan
+97501;975;Miquelon-Langlade;non_metropolitan
+97502;975;Saint-Pierre;non_metropolitan
+97601;976;Acoua;non_metropolitan
+97602;976;Bandraboua;non_metropolitan
+97603;976;Bandrele;non_metropolitan
+97604;976;Bouéni;non_metropolitan
+97605;976;Chiconi;non_metropolitan
+97606;976;Chirongui;non_metropolitan
+97607;976;Dembeni;non_metropolitan
+97608;976;Dzaoudzi;non_metropolitan
+97609;976;Kani-Kéli;non_metropolitan
+97610;976;Koungou;non_metropolitan
+97611;976;Mamoudzou;non_metropolitan
+97612;976;Mtsamboro;non_metropolitan
+97613;976;M'Tsangamouji;non_metropolitan
+97614;976;Ouangani;non_metropolitan
+97615;976;Pamandzi;non_metropolitan
+97616;976;Sada;non_metropolitan
+97617;976;Tsingoni;non_metropolitan
+98601;986;Wallis-Et-Futuna;non_metropolitan
+98711;987;Anaa;non_metropolitan
+98712;987;Arue;non_metropolitan
+98713;987;Arutua;non_metropolitan
+98714;987;Bora-Bora;non_metropolitan
+98715;987;Faaa;non_metropolitan
+98716;987;Fakarava;non_metropolitan
+98717;987;Fangatau;non_metropolitan
+98718;987;Fatu-Hiva;non_metropolitan
+98719;987;Gambier;non_metropolitan
+98720;987;Hao;non_metropolitan
+98721;987;Hikueru;non_metropolitan
+98722;987;Hitiaa O Te Ra;non_metropolitan
+98723;987;Hiva-Oa;non_metropolitan
+98724;987;Huahine;non_metropolitan
+98725;987;Mahina;non_metropolitan
+98726;987;Makemo;non_metropolitan
+98727;987;Manihi;non_metropolitan
+98728;987;Maupiti;non_metropolitan
+98729;987;Moorea-Maiao;non_metropolitan
+98730;987;Napuka;non_metropolitan
+98731;987;Nuku-Hiva;non_metropolitan
+98732;987;Nukutavake;non_metropolitan
+98733;987;Paea;non_metropolitan
+98734;987;Papara;non_metropolitan
+98735;987;Papeete;non_metropolitan
+98736;987;Pirae;non_metropolitan
+98737;987;Pukapuka;non_metropolitan
+98738;987;Punaauia;non_metropolitan
+98739;987;Raivavae;non_metropolitan
+98740;987;Rangiroa;non_metropolitan
+98741;987;Rapa;non_metropolitan
+98742;987;Reao;non_metropolitan
+98743;987;Rimatara;non_metropolitan
+98744;987;Rurutu;non_metropolitan
+98745;987;Tahaa;non_metropolitan
+98746;987;Tahuata;non_metropolitan
+98747;987;Taiarapu-Est;non_metropolitan
+98748;987;Taiarapu-Ouest;non_metropolitan
+98749;987;Takaroa;non_metropolitan
+98750;987;Taputapuatea;non_metropolitan
+98751;987;Tatakoto;non_metropolitan
+98752;987;Teva I Uta;non_metropolitan
+98753;987;Tubuai;non_metropolitan
+98754;987;Tumaraa;non_metropolitan
+98755;987;Tureia;non_metropolitan
+98756;987;Ua-Huka;non_metropolitan
+98757;987;Ua-Pou;non_metropolitan
+98758;987;Uturoa;non_metropolitan
+98801;988;Belep;non_metropolitan
+98802;988;Bouloupari;non_metropolitan
+98803;988;Bourail;non_metropolitan
+98804;988;Canala;non_metropolitan
+98805;988;Dumbéa;non_metropolitan
+98806;988;Farino;non_metropolitan
+98807;988;Hienghène;non_metropolitan
+98808;988;Houaïlou;non_metropolitan
+98809;988;L'Ile-des-Pins;non_metropolitan
+98810;988;Kaala-Gomen;non_metropolitan
+98811;988;Koné;non_metropolitan
+98812;988;Koumac;non_metropolitan
+98813;988;La Foa;non_metropolitan
+98814;988;Lifou;non_metropolitan
+98815;988;Maré;non_metropolitan
+98816;988;Moindou;non_metropolitan
+98817;988;Le Mont-Dore;non_metropolitan
+98818;988;Nouméa;non_metropolitan
+98819;988;Ouégoa;non_metropolitan
+98820;988;Ouvéa;non_metropolitan
+98821;988;Païta;non_metropolitan
+98822;988;Poindimié;non_metropolitan
+98823;988;Ponérihouen;non_metropolitan
+98824;988;Pouébo;non_metropolitan
+98825;988;Pouembout;non_metropolitan
+98826;988;Poum;non_metropolitan
+98827;988;Poya;non_metropolitan
+98828;988;Sarraméa;non_metropolitan
+98829;988;Thio;non_metropolitan
+98830;988;Touho;non_metropolitan
+98831;988;Voh;non_metropolitan
+98832;988;Yaté;non_metropolitan
+98833;988;Kouaoua;non_metropolitan
+ZX701;ZX;Saint-Barthélemy;non_metropolitan
+ZX801;ZX;Saint-Martin;non_metropolitan
+ZZ001;ZZ;Abidjan;non_metropolitan
+ZZ002;ZZ;Abou Dabi;non_metropolitan
+ZZ003;ZZ;Abuja;non_metropolitan
+ZZ004;ZZ;Accra;non_metropolitan
+ZZ006;ZZ;Addis Abeba;non_metropolitan
+ZZ007;ZZ;Agadir;non_metropolitan
+ZZ008;ZZ;Alexandrie;non_metropolitan
+ZZ009;ZZ;Alger;non_metropolitan
+ZZ010;ZZ;Almaty;non_metropolitan
+ZZ011;ZZ;Amman;non_metropolitan
+ZZ012;ZZ;Amsterdam;non_metropolitan
+ZZ013;ZZ;Andorre;non_metropolitan
+ZZ014;ZZ;Ankara;non_metropolitan
+ZZ015;ZZ;Annaba;non_metropolitan
+ZZ017;ZZ;Assomption;non_metropolitan
+ZZ018;ZZ;Athenes;non_metropolitan
+ZZ019;ZZ;Atlanta;non_metropolitan
+ZZ020;ZZ;Bagdad;non_metropolitan
+ZZ021;ZZ;Bakou;non_metropolitan
+ZZ022;ZZ;Bamako;non_metropolitan
+ZZ023;ZZ;Bandar Seri Begawan;non_metropolitan
+ZZ024;ZZ;Bangalore;non_metropolitan
+ZZ025;ZZ;Bangkok;non_metropolitan
+ZZ026;ZZ;Bangui;non_metropolitan
+ZZ027;ZZ;Barcelone;non_metropolitan
+ZZ028;ZZ;Belgrade;non_metropolitan
+ZZ029;ZZ;Berlin;non_metropolitan
+ZZ030;ZZ;Beyrouth;non_metropolitan
+ZZ031;ZZ;Bilbao;non_metropolitan
+ZZ033;ZZ;Bogota;non_metropolitan
+ZZ034;ZZ;Bombay;non_metropolitan
+ZZ035;ZZ;Boston;non_metropolitan
+ZZ036;ZZ;Brasilia;non_metropolitan
+ZZ037;ZZ;Bratislava;non_metropolitan
+ZZ038;ZZ;Brazzaville;non_metropolitan
+ZZ039;ZZ;Bruxelles;non_metropolitan
+ZZ040;ZZ;Bucarest;non_metropolitan
+ZZ041;ZZ;Budapest;non_metropolitan
+ZZ042;ZZ;Buenos Aires;non_metropolitan
+ZZ043;ZZ;Bujumbura;non_metropolitan
+ZZ044;ZZ;Calcutta;non_metropolitan
+ZZ046;ZZ;Canton;non_metropolitan
+ZZ047;ZZ;Caracas;non_metropolitan
+ZZ048;ZZ;Casablanca;non_metropolitan
+ZZ049;ZZ;Castries;non_metropolitan
+ZZ050;ZZ;Chengdu;non_metropolitan
+ZZ051;ZZ;Chicago;non_metropolitan
+ZZ052;ZZ;Chisinau;non_metropolitan
+ZZ054;ZZ;Colombo;non_metropolitan
+ZZ055;ZZ;Conakry;non_metropolitan
+ZZ056;ZZ;Copenhague;non_metropolitan
+ZZ057;ZZ;Cotonou;non_metropolitan
+ZZ058;ZZ;Cracovie;non_metropolitan
+ZZ059;ZZ;Dacca;non_metropolitan
+ZZ060;ZZ;Dakar;non_metropolitan
+ZZ061;ZZ;Damas;non_metropolitan
+ZZ062;ZZ;Dar Es Salam;non_metropolitan
+ZZ063;ZZ;Djeddah;non_metropolitan
+ZZ064;ZZ;Djibouti;non_metropolitan
+ZZ066;ZZ;Doha;non_metropolitan
+ZZ067;ZZ;Douala;non_metropolitan
+ZZ069;ZZ;Dubai;non_metropolitan
+ZZ070;ZZ;Dublin;non_metropolitan
+ZZ071;ZZ;Dusseldorf;non_metropolitan
+ZZ072;ZZ;Edimbourg;non_metropolitan
+ZZ073;ZZ;Ekaterinbourg;non_metropolitan
+ZZ074;ZZ;Erbil;non_metropolitan
+ZZ075;ZZ;Erevan;non_metropolitan
+ZZ076;ZZ;Fes;non_metropolitan
+ZZ077;ZZ;Francfort;non_metropolitan
+ZZ079;ZZ;Geneve;non_metropolitan
+ZZ080;ZZ;Guatemala;non_metropolitan
+ZZ081;ZZ;Haifa;non_metropolitan
+ZZ082;ZZ;Hambourg;non_metropolitan
+ZZ083;ZZ;Hanoi;non_metropolitan
+ZZ084;ZZ;Harare;non_metropolitan
+ZZ085;ZZ;Helsinki;non_metropolitan
+ZZ086;ZZ;Ho Chi Minh Ville;non_metropolitan
+ZZ087;ZZ;Hong Kong;non_metropolitan
+ZZ088;ZZ;Houston;non_metropolitan
+ZZ089;ZZ;Islamabad;non_metropolitan
+ZZ090;ZZ;Istanbul;non_metropolitan
+ZZ091;ZZ;Jakarta;non_metropolitan
+ZZ092;ZZ;Jerusalem;non_metropolitan
+ZZ093;ZZ;Johannesbourg;non_metropolitan
+ZZ094;ZZ;Kaboul;non_metropolitan
+ZZ095;ZZ;Kampala;non_metropolitan
+ZZ096;ZZ;Karachi;non_metropolitan
+ZZ098;ZZ;Khartoum;non_metropolitan
+ZZ099;ZZ;Kiev;non_metropolitan
+ZZ100;ZZ;Kigali;non_metropolitan
+ZZ102;ZZ;Kinshasa;non_metropolitan
+ZZ103;ZZ;Koweit;non_metropolitan
+ZZ104;ZZ;Kuala Lumpur;non_metropolitan
+ZZ105;ZZ;Kyoto;non_metropolitan
+ZZ106;ZZ;La Havane;non_metropolitan
+ZZ107;ZZ;La Nouvelle Orleans;non_metropolitan
+ZZ108;ZZ;La Paz;non_metropolitan
+ZZ109;ZZ;La Valette;non_metropolitan
+ZZ110;ZZ;Lagos;non_metropolitan
+ZZ111;ZZ;Le Caire;non_metropolitan
+ZZ112;ZZ;Le Cap;non_metropolitan
+ZZ113;ZZ;Libreville;non_metropolitan
+ZZ115;ZZ;Lima;non_metropolitan
+ZZ116;ZZ;Lisbonne;non_metropolitan
+ZZ117;ZZ;Ljubljana;non_metropolitan
+ZZ118;ZZ;Lome;non_metropolitan
+ZZ119;ZZ;Londres;non_metropolitan
+ZZ120;ZZ;Los Angeles;non_metropolitan
+ZZ121;ZZ;Luanda;non_metropolitan
+ZZ122;ZZ;Lusaka;non_metropolitan
+ZZ123;ZZ;Luxembourg;non_metropolitan
+ZZ124;ZZ;Madrid;non_metropolitan
+ZZ125;ZZ;Malabo;non_metropolitan
+ZZ127;ZZ;Manama;non_metropolitan
+ZZ128;ZZ;Manille;non_metropolitan
+ZZ129;ZZ;Maputo;non_metropolitan
+ZZ130;ZZ;Marrakech;non_metropolitan
+ZZ131;ZZ;Mascate;non_metropolitan
+ZZ132;ZZ;Mexico;non_metropolitan
+ZZ133;ZZ;Miami;non_metropolitan
+ZZ134;ZZ;Milan;non_metropolitan
+ZZ135;ZZ;Minsk;non_metropolitan
+ZZ136;ZZ;Monaco;non_metropolitan
+ZZ137;ZZ;Moncton;non_metropolitan
+ZZ138;ZZ;Montevideo;non_metropolitan
+ZZ139;ZZ;Montreal;non_metropolitan
+ZZ140;ZZ;Moroni;non_metropolitan
+ZZ141;ZZ;Moscou;non_metropolitan
+ZZ142;ZZ;Munich;non_metropolitan
+ZZ143;ZZ;Nairobi;non_metropolitan
+ZZ144;ZZ;Naples;non_metropolitan
+ZZ145;ZZ;Ndjamena;non_metropolitan
+ZZ146;ZZ;New Delhi;non_metropolitan
+ZZ147;ZZ;New York;non_metropolitan
+ZZ148;ZZ;Niamey;non_metropolitan
+ZZ149;ZZ;Nicosie;non_metropolitan
+ZZ150;ZZ;Nouakchott;non_metropolitan
+ZZ151;ZZ;Oran;non_metropolitan
+ZZ152;ZZ;Oslo;non_metropolitan
+ZZ153;ZZ;Ouagadougou;non_metropolitan
+ZZ154;ZZ;Oulan Bator;non_metropolitan
+ZZ155;ZZ;Panama;non_metropolitan
+ZZ156;ZZ;Paramaribo;non_metropolitan
+ZZ157;ZZ;Pekin;non_metropolitan
+ZZ158;ZZ;Phnom Penh;non_metropolitan
+ZZ160;ZZ;Pointe-Noire;non_metropolitan
+ZZ161;ZZ;Pondichery;non_metropolitan
+ZZ162;ZZ;Port-Au-Prince;non_metropolitan
+ZZ163;ZZ;Port-Louis;non_metropolitan
+ZZ167;ZZ;Port Vila;non_metropolitan
+ZZ168;ZZ;Prague;non_metropolitan
+ZZ170;ZZ;Pristina;non_metropolitan
+ZZ171;ZZ;Québec;non_metropolitan
+ZZ172;ZZ;Quito;non_metropolitan
+ZZ173;ZZ;Rabat;non_metropolitan
+ZZ174;ZZ;Rangoun;non_metropolitan
+ZZ175;ZZ;Recife;non_metropolitan
+ZZ176;ZZ;Reykjavik;non_metropolitan
+ZZ177;ZZ;Riga;non_metropolitan
+ZZ178;ZZ;Rio De Janeiro;non_metropolitan
+ZZ179;ZZ;Riyad;non_metropolitan
+ZZ180;ZZ;Rome;non_metropolitan
+ZZ181;ZZ;Saint Domingue;non_metropolitan
+ZZ182;ZZ;Saint-Petersbourg;non_metropolitan
+ZZ183;ZZ;San Francisco;non_metropolitan
+ZZ184;ZZ;San Jose;non_metropolitan
+ZZ186;ZZ;Sanaa;non_metropolitan
+ZZ187;ZZ;Santiago;non_metropolitan
+ZZ188;ZZ;Sao Paulo;non_metropolitan
+ZZ189;ZZ;Sarajevo;non_metropolitan
+ZZ190;ZZ;Sarrebruck;non_metropolitan
+ZZ191;ZZ;Seoul;non_metropolitan
+ZZ193;ZZ;Shanghai;non_metropolitan
+ZZ194;ZZ;Shenyang;non_metropolitan
+ZZ195;ZZ;Singapour;non_metropolitan
+ZZ196;ZZ;Skopje;non_metropolitan
+ZZ197;ZZ;Sofia;non_metropolitan
+ZZ198;ZZ;Stockholm;non_metropolitan
+ZZ199;ZZ;Stuttgart;non_metropolitan
+ZZ201;ZZ;Sydney;non_metropolitan
+ZZ202;ZZ;Tachkent;non_metropolitan
+ZZ203;ZZ;Tallinn;non_metropolitan
+ZZ204;ZZ;Tananarive;non_metropolitan
+ZZ205;ZZ;Tanger;non_metropolitan
+ZZ206;ZZ;Tbilissi;non_metropolitan
+ZZ207;ZZ;Tegucigalpa;non_metropolitan
+ZZ208;ZZ;Teheran;non_metropolitan
+ZZ209;ZZ;Tel Aviv;non_metropolitan
+ZZ210;ZZ;Thessalonique;non_metropolitan
+ZZ211;ZZ;Tirana;non_metropolitan
+ZZ212;ZZ;Tokyo;non_metropolitan
+ZZ213;ZZ;Toronto;non_metropolitan
+ZZ214;ZZ;Tripoli;non_metropolitan
+ZZ215;ZZ;Tunis;non_metropolitan
+ZZ217;ZZ;Vancouver;non_metropolitan
+ZZ218;ZZ;Varsovie;non_metropolitan
+ZZ220;ZZ;Vienne;non_metropolitan
+ZZ221;ZZ;Vientiane;non_metropolitan
+ZZ222;ZZ;Vilnius;non_metropolitan
+ZZ223;ZZ;Washington;non_metropolitan
+ZZ224;ZZ;Wellington;non_metropolitan
+ZZ226;ZZ;Wuhan;non_metropolitan
+ZZ227;ZZ;Yaounde;non_metropolitan
+ZZ228;ZZ;Zagreb;non_metropolitan
+ZZ229;ZZ;Zurich;non_metropolitan
+ZZ231;ZZ;Taipei;non_metropolitan
+ZZ234;ZZ;Monterrey;non_metropolitan
+ZZ235;ZZ;Bahamas (Nassau);non_metropolitan
+ZZ236;ZZ;Astana;non_metropolitan
+ZZ237;ZZ;Mossoul;non_metropolitan
+ZZ238;ZZ;Florence;non_metropolitan
+ZZ239;ZZ;Managua;non_metropolitan

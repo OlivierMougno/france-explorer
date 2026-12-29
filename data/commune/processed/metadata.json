@@ -1,0 +1,129 @@
+{
+  "dissolved_arrondissement_count": 45,
+  "dissolved_parent_codes": [
+    "13055",
+    "69123",
+    "75056"
+  ],
+  "dissolved_source_codes": {
+    "13055": [
+      "13055",
+      "13201",
+      "13202",
+      "13203",
+      "13204",
+      "13205",
+      "13206",
+      "13207",
+      "13208",
+      "13209",
+      "13210",
+      "13211",
+      "13212",
+      "13213",
+      "13214",
+      "13215",
+      "13216"
+    ],
+    "69123": [
+      "69123",
+      "69381",
+      "69382",
+      "69383",
+      "69384",
+      "69385",
+      "69386",
+      "69387",
+      "69388",
+      "69389"
+    ],
+    "75056": [
+      "75056",
+      "75101",
+      "75102",
+      "75103",
+      "75104",
+      "75105",
+      "75106",
+      "75107",
+      "75108",
+      "75109",
+      "75110",
+      "75111",
+      "75112",
+      "75113",
+      "75114",
+      "75115",
+      "75116",
+      "75117",
+      "75118",
+      "75119",
+      "75120"
+    ]
+  },
+  "epci_excluded": true,
+  "excluded_non_metropolitan_count": 223,
+  "geometry_issues": [
+    {
+      "code": "39140",
+      "nom": "Chêne-Sec",
+      "reason": "no_polygonal_surface"
+    },
+    {
+      "code": "41284",
+      "nom": "Villeneuve-Frouville",
+      "reason": "no_polygonal_surface"
+    }
+  ],
+  "geometry_note": "Le nom du fichier source suggère des contours généralisés à 1000 m; la précision officielle détaillée n’a pas été validée.",
+  "geometry_repairs": [
+    "02713",
+    "09172",
+    "13055",
+    "13202",
+    "13207",
+    "26056",
+    "34337",
+    "35351",
+    "38252",
+    "39140",
+    "41284",
+    "43258",
+    "50046",
+    "50481",
+    "52090",
+    "58062",
+    "58063",
+    "67103",
+    "73058",
+    "73234",
+    "80174"
+  ],
+  "geometry_types": {
+    "MultiPolygon": 86,
+    "Polygon": 34658
+  },
+  "metropolitan_source_feature_count": 34791,
+  "null_geometry_count": 2,
+  "null_geometry_handling": "Les entités sans surface polygonale sont conservées avec geometry null et geometry_status=invalid_or_degenerate_source.",
+  "output_crs": "EPSG:4326",
+  "output_feature_count": 34746,
+  "output_properties": [
+    "code",
+    "nom",
+    "departement",
+    "region"
+  ],
+  "source": "data\\commune\\raw\\communes-1000m.geojson",
+  "source_crs": "EPSG:4326 (longitude/latitude GeoJSON, à confirmer avec la source)",
+  "source_feature_count": 35014,
+  "source_sha256": "1dd98d1f2bc1b57557977ec8e3dfc0c9cfdb6fafac8c1cbbec82a0d0c502e624",
+  "territorial_filter": {
+    "excluded_department_prefixes": [
+      "97",
+      "98",
+      "99"
+    ],
+    "included_departments": "01 à 95, 2A et 2B"
+  }
+}

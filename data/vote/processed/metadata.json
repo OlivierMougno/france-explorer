@@ -1,0 +1,65 @@
+{
+  "base_codes_without_vote": [
+    "15031",
+    "15035",
+    "15047",
+    "15171",
+    "55039",
+    "55050",
+    "55139",
+    "55189",
+    "55239",
+    "55307"
+  ],
+  "base_commune_count": 34746,
+  "candidate_panels": 204,
+  "code_normalization": {
+    "commune": "Correspondance directe puis département + trois derniers chiffres pour 01 à 09.",
+    "department": "Les codes départementaux à un chiffre sont complétés avec un zéro.",
+    "fallback": "Unique correspondance département + nom normalisé, sinon exclusion."
+  },
+  "denominator": "Exprimés",
+  "exd_occurrences": 1443,
+  "fallback_matches": [
+    {
+      "code": "12218",
+      "source_code": "12076"
+    },
+    {
+      "code": "14581",
+      "source_code": "14011"
+    },
+    {
+      "code": "49126",
+      "source_code": "49069"
+    },
+    {
+      "code": "69114",
+      "source_code": "69159"
+    }
+  ],
+  "formula": "100 * (somme des voix RN + EXD + UXD) / Exprimés",
+  "included_nuances": [
+    "EXD",
+    "RN",
+    "UXD"
+  ],
+  "matched_commune_count": 34736,
+  "missing_values": "Les communes sans vote rattaché ou sans suffrage exprimé sont exclues lorsque le filtre de vote est actif.",
+  "rn_occurrences": 31147,
+  "rows_with_both_rn_and_exd": 583,
+  "rows_with_rn_exd_or_uxd": 35114,
+  "rows_with_rn_or_exd": 31675,
+  "rows_with_uxd": 3781,
+  "source": "data\\vote\\raw\\legislatives-2024-1er-tour-par-commune.csv",
+  "source_rows": 35232,
+  "source_sha256": "853d7a396f17a1e94df17747e9ada3f439220113cd1b6bee686efbc292a6aad5",
+  "unmatched_by_reason": {
+    "no_commune_match": 68,
+    "non_metropolitan": 428
+  },
+  "unmatched_count": 496,
+  "uxd_occurrences": 3786,
+  "value_column": "rn_exd_pct_expresses (conservé pour compatibilité ; contient RN + EXD + UXD)",
+  "zero_expressed_rows": 3
+}

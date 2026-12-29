@@ -1,0 +1,811 @@
+{
+  "product": "BD ALTI 75 m - France métropolitaine, mosaïque moyenne",
+  "source_directory": "C:\\Users\\Olivier C\\Documents\\Informatique\\france-explorer\\data\\altitude\\raw\\bd_alti_75m\\average",
+  "source_tile_count": 42,
+  "source_tiles": [
+    "BDALTIV2_FXX_0000_6900_LAMB93_IGN69.tif",
+    "BDALTIV2_FXX_0150_6750_LAMB93_IGN69.tif",
+    "BDALTIV2_FXX_0150_6900_LAMB93_IGN69.tif",
+    "BDALTIV2_FXX_0300_6300_LAMB93_IGN69.tif",
+    "BDALTIV2_FXX_0300_6450_LAMB93_IGN69.tif",
+    "BDALTIV2_FXX_0300_6600_LAMB93_IGN69.tif",
+    "BDALTIV2_FXX_0300_6750_LAMB93_IGN69.tif",
+    "BDALTIV2_FXX_0300_6900_LAMB93_IGN69.tif",
+    "BDALTIV2_FXX_0300_7050_LAMB93_IGN69.tif",
+    "BDALTIV2_FXX_0450_6300_LAMB93_IGN69.tif",
+    "BDALTIV2_FXX_0450_6450_LAMB93_IGN69.tif",
+    "BDALTIV2_FXX_0450_6600_LAMB93_IGN69.tif",
+    "BDALTIV2_FXX_0450_6750_LAMB93_IGN69.tif",
+    "BDALTIV2_FXX_0450_6900_LAMB93_IGN69.tif",
+    "BDALTIV2_FXX_0450_7050_LAMB93_IGN69.tif",
+    "BDALTIV2_FXX_0450_7200_LAMB93_IGN69.tif",
+    "BDALTIV2_FXX_0600_6150_LAMB93_IGN69.tif",
+    "BDALTIV2_FXX_0600_6300_LAMB93_IGN69.tif",
+    "BDALTIV2_FXX_0600_6450_LAMB93_IGN69.tif",
+    "BDALTIV2_FXX_0600_6600_LAMB93_IGN69.tif",
+    "BDALTIV2_FXX_0600_6750_LAMB93_IGN69.tif",
+    "BDALTIV2_FXX_0600_6900_LAMB93_IGN69.tif",
+    "BDALTIV2_FXX_0600_7050_LAMB93_IGN69.tif",
+    "BDALTIV2_FXX_0600_7200_LAMB93_IGN69.tif",
+    "BDALTIV2_FXX_0750_6300_LAMB93_IGN69.tif",
+    "BDALTIV2_FXX_0750_6450_LAMB93_IGN69.tif",
+    "BDALTIV2_FXX_0750_6600_LAMB93_IGN69.tif",
+    "BDALTIV2_FXX_0750_6750_LAMB93_IGN69.tif",
+    "BDALTIV2_FXX_0750_6900_LAMB93_IGN69.tif",
+    "BDALTIV2_FXX_0750_7050_LAMB93_IGN69.tif",
+    "BDALTIV2_FXX_0900_6300_LAMB93_IGN69.tif",
+    "BDALTIV2_FXX_0900_6450_LAMB93_IGN69.tif",
+    "BDALTIV2_FXX_0900_6600_LAMB93_IGN69.tif",
+    "BDALTIV2_FXX_0900_6750_LAMB93_IGN69.tif",
+    "BDALTIV2_FXX_0900_6900_LAMB93_IGN69.tif",
+    "BDALTIV2_FXX_0900_7050_LAMB93_IGN69.tif",
+    "BDALTIV2_FXX_1050_6150_LAMB93_IGN69.tif",
+    "BDALTIV2_FXX_1050_6300_LAMB93_IGN69.tif",
+    "BDALTIV2_FXX_1050_6450_LAMB93_IGN69.tif",
+    "BDALTIV2_FXX_1050_6900_LAMB93_IGN69.tif",
+    "BDALTIV2_FXX_1200_6150_LAMB93_IGN69.tif",
+    "BDALTIV2_FXX_1200_6300_LAMB93_IGN69.tif"
+  ],
+  "crs": "EPSG:2154",
+  "epsg": 2154,
+  "width_px": 5400,
+  "height_px": 4800,
+  "resolution_x_m": 250.0,
+  "resolution_y_m": 250.0,
+  "dtype": "float32",
+  "nodata": -99999.0,
+  "bounds": {
+    "left": 0.0,
+    "bottom": 6000000.0,
+    "right": 1350000.0,
+    "top": 7200000.0
+  },
+  "resampling": "average (valid values only; NoData ignored)",
+  "compression": "DEFLATE",
+  "tiled": true,
+  "statistics": {
+    "minimum_m": -52.85969924926758,
+    "maximum_m": 4715.5703125,
+    "mean_m": 358.9155509979815,
+    "valid_pixel_count": 9074644,
+    "nodata_pixel_count": 16845356,
+    "nodata_percent": 64.98979938271604
+  },
+  "seam_validation": {
+    "source_tiles_mosaicked_before_resampling": 42,
+    "method": "single 75 m mosaic resampled once, avoiding per-tile resampling seams",
+    "source_edge_check": {
+      "joined_edge_pairs": 65,
+      "edge_pairs": [
+        {
+          "tiles": [
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0000_6900_LAMB93_IGN69.tif",
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0150_6900_LAMB93_IGN69.tif"
+          ],
+          "valid_samples": 886,
+          "mean_absolute_difference_m": 1.835778832435608,
+          "p95_absolute_difference_m": 5.987499237060547,
+          "maximum_absolute_difference_m": 27.0,
+          "suspicious_samples_over_25m_or_5x_local_gradient": 0
+        },
+        {
+          "tiles": [
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0150_6750_LAMB93_IGN69.tif",
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0150_6900_LAMB93_IGN69.tif"
+          ],
+          "valid_samples": 941,
+          "mean_absolute_difference_m": 2.178905487060547,
+          "p95_absolute_difference_m": 6.4199981689453125,
+          "maximum_absolute_difference_m": 16.699996948242188,
+          "suspicious_samples_over_25m_or_5x_local_gradient": 0
+        },
+        {
+          "tiles": [
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0150_6750_LAMB93_IGN69.tif",
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0300_6750_LAMB93_IGN69.tif"
+          ],
+          "valid_samples": 853,
+          "mean_absolute_difference_m": 1.6770341396331787,
+          "p95_absolute_difference_m": 5.941999912261963,
+          "maximum_absolute_difference_m": 36.099998474121094,
+          "suspicious_samples_over_25m_or_5x_local_gradient": 0
+        },
+        {
+          "tiles": [
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0150_6900_LAMB93_IGN69.tif",
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0300_6900_LAMB93_IGN69.tif"
+          ],
+          "valid_samples": 1371,
+          "mean_absolute_difference_m": 1.6379578113555908,
+          "p95_absolute_difference_m": 4.745002746582031,
+          "maximum_absolute_difference_m": 15.539999008178711,
+          "suspicious_samples_over_25m_or_5x_local_gradient": 0
+        },
+        {
+          "tiles": [
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0300_6300_LAMB93_IGN69.tif",
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0300_6450_LAMB93_IGN69.tif"
+          ],
+          "valid_samples": 1440,
+          "mean_absolute_difference_m": 2.330458164215088,
+          "p95_absolute_difference_m": 9.292000770568848,
+          "maximum_absolute_difference_m": 27.87999725341797,
+          "suspicious_samples_over_25m_or_5x_local_gradient": 1
+        },
+        {
+          "tiles": [
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0300_6300_LAMB93_IGN69.tif",
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0450_6300_LAMB93_IGN69.tif"
+          ],
+          "valid_samples": 1600,
+          "mean_absolute_difference_m": 9.893054962158203,
+          "p95_absolute_difference_m": 42.20294952392578,
+          "maximum_absolute_difference_m": 82.469970703125,
+          "suspicious_samples_over_25m_or_5x_local_gradient": 0
+        },
+        {
+          "tiles": [
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0300_6450_LAMB93_IGN69.tif",
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0300_6600_LAMB93_IGN69.tif"
+          ],
+          "valid_samples": 1080,
+          "mean_absolute_difference_m": 1.3096203804016113,
+          "p95_absolute_difference_m": 4.791497230529785,
+          "maximum_absolute_difference_m": 16.84000015258789,
+          "suspicious_samples_over_25m_or_5x_local_gradient": 0
+        },
+        {
+          "tiles": [
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0300_6450_LAMB93_IGN69.tif",
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0450_6450_LAMB93_IGN69.tif"
+          ],
+          "valid_samples": 2000,
+          "mean_absolute_difference_m": 1.7618401050567627,
+          "p95_absolute_difference_m": 7.031498908996582,
+          "maximum_absolute_difference_m": 15.920000076293945,
+          "suspicious_samples_over_25m_or_5x_local_gradient": 0
+        },
+        {
+          "tiles": [
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0300_6600_LAMB93_IGN69.tif",
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0300_6750_LAMB93_IGN69.tif"
+          ],
+          "valid_samples": 1373,
+          "mean_absolute_difference_m": 1.1149452924728394,
+          "p95_absolute_difference_m": 3.9340012073516846,
+          "maximum_absolute_difference_m": 15.869999885559082,
+          "suspicious_samples_over_25m_or_5x_local_gradient": 0
+        },
+        {
+          "tiles": [
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0300_6600_LAMB93_IGN69.tif",
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0450_6600_LAMB93_IGN69.tif"
+          ],
+          "valid_samples": 2000,
+          "mean_absolute_difference_m": 2.177335262298584,
+          "p95_absolute_difference_m": 7.181003570556641,
+          "maximum_absolute_difference_m": 15.919998168945312,
+          "suspicious_samples_over_25m_or_5x_local_gradient": 0
+        },
+        {
+          "tiles": [
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0300_6750_LAMB93_IGN69.tif",
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0300_6900_LAMB93_IGN69.tif"
+          ],
+          "valid_samples": 2000,
+          "mean_absolute_difference_m": 2.361560106277466,
+          "p95_absolute_difference_m": 6.291501045227051,
+          "maximum_absolute_difference_m": 21.75,
+          "suspicious_samples_over_25m_or_5x_local_gradient": 0
+        },
+        {
+          "tiles": [
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0300_6750_LAMB93_IGN69.tif",
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0450_6750_LAMB93_IGN69.tif"
+          ],
+          "valid_samples": 2000,
+          "mean_absolute_difference_m": 1.3462051153182983,
+          "p95_absolute_difference_m": 4.671512603759766,
+          "maximum_absolute_difference_m": 13.959999084472656,
+          "suspicious_samples_over_25m_or_5x_local_gradient": 0
+        },
+        {
+          "tiles": [
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0300_6900_LAMB93_IGN69.tif",
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0300_7050_LAMB93_IGN69.tif"
+          ],
+          "valid_samples": 1154,
+          "mean_absolute_difference_m": 2.5192112922668457,
+          "p95_absolute_difference_m": 7.080496788024902,
+          "maximum_absolute_difference_m": 21.220001220703125,
+          "suspicious_samples_over_25m_or_5x_local_gradient": 0
+        },
+        {
+          "tiles": [
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0300_6900_LAMB93_IGN69.tif",
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0450_6900_LAMB93_IGN69.tif"
+          ],
+          "valid_samples": 2000,
+          "mean_absolute_difference_m": 2.88927960395813,
+          "p95_absolute_difference_m": 9.783513069152832,
+          "maximum_absolute_difference_m": 29.8800048828125,
+          "suspicious_samples_over_25m_or_5x_local_gradient": 0
+        },
+        {
+          "tiles": [
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0300_7050_LAMB93_IGN69.tif",
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0450_7050_LAMB93_IGN69.tif"
+          ],
+          "valid_samples": 276,
+          "mean_absolute_difference_m": 0.9930797219276428,
+          "p95_absolute_difference_m": 2.8399996757507324,
+          "maximum_absolute_difference_m": 5.769998550415039,
+          "suspicious_samples_over_25m_or_5x_local_gradient": 0
+        },
+        {
+          "tiles": [
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0450_6300_LAMB93_IGN69.tif",
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0450_6450_LAMB93_IGN69.tif"
+          ],
+          "valid_samples": 2000,
+          "mean_absolute_difference_m": 3.7271950244903564,
+          "p95_absolute_difference_m": 11.822492599487305,
+          "maximum_absolute_difference_m": 24.270004272460938,
+          "suspicious_samples_over_25m_or_5x_local_gradient": 0
+        },
+        {
+          "tiles": [
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0450_6300_LAMB93_IGN69.tif",
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0600_6300_LAMB93_IGN69.tif"
+          ],
+          "valid_samples": 2000,
+          "mean_absolute_difference_m": 11.008550643920898,
+          "p95_absolute_difference_m": 39.11798858642578,
+          "maximum_absolute_difference_m": 76.60009765625,
+          "suspicious_samples_over_25m_or_5x_local_gradient": 0
+        },
+        {
+          "tiles": [
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0450_6450_LAMB93_IGN69.tif",
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0450_6600_LAMB93_IGN69.tif"
+          ],
+          "valid_samples": 2000,
+          "mean_absolute_difference_m": 4.756120204925537,
+          "p95_absolute_difference_m": 14.3460111618042,
+          "maximum_absolute_difference_m": 34.769996643066406,
+          "suspicious_samples_over_25m_or_5x_local_gradient": 0
+        },
+        {
+          "tiles": [
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0450_6450_LAMB93_IGN69.tif",
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0600_6450_LAMB93_IGN69.tif"
+          ],
+          "valid_samples": 2000,
+          "mean_absolute_difference_m": 5.3420796394348145,
+          "p95_absolute_difference_m": 15.27051830291748,
+          "maximum_absolute_difference_m": 43.779998779296875,
+          "suspicious_samples_over_25m_or_5x_local_gradient": 1
+        },
+        {
+          "tiles": [
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0450_6600_LAMB93_IGN69.tif",
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0450_6750_LAMB93_IGN69.tif"
+          ],
+          "valid_samples": 2000,
+          "mean_absolute_difference_m": 2.1291253566741943,
+          "p95_absolute_difference_m": 6.93099308013916,
+          "maximum_absolute_difference_m": 23.210006713867188,
+          "suspicious_samples_over_25m_or_5x_local_gradient": 0
+        },
+        {
+          "tiles": [
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0450_6600_LAMB93_IGN69.tif",
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0600_6600_LAMB93_IGN69.tif"
+          ],
+          "valid_samples": 2000,
+          "mean_absolute_difference_m": 5.6617255210876465,
+          "p95_absolute_difference_m": 15.03349781036377,
+          "maximum_absolute_difference_m": 27.80999755859375,
+          "suspicious_samples_over_25m_or_5x_local_gradient": 0
+        },
+        {
+          "tiles": [
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0450_6750_LAMB93_IGN69.tif",
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0450_6900_LAMB93_IGN69.tif"
+          ],
+          "valid_samples": 2000,
+          "mean_absolute_difference_m": 1.4985400438308716,
+          "p95_absolute_difference_m": 5.510994911193848,
+          "maximum_absolute_difference_m": 22.209999084472656,
+          "suspicious_samples_over_25m_or_5x_local_gradient": 0
+        },
+        {
+          "tiles": [
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0450_6750_LAMB93_IGN69.tif",
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0600_6750_LAMB93_IGN69.tif"
+          ],
+          "valid_samples": 2000,
+          "mean_absolute_difference_m": 1.081729769706726,
+          "p95_absolute_difference_m": 3.2700042724609375,
+          "maximum_absolute_difference_m": 15.160003662109375,
+          "suspicious_samples_over_25m_or_5x_local_gradient": 0
+        },
+        {
+          "tiles": [
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0450_6900_LAMB93_IGN69.tif",
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0450_7050_LAMB93_IGN69.tif"
+          ],
+          "valid_samples": 2000,
+          "mean_absolute_difference_m": 2.0756499767303467,
+          "p95_absolute_difference_m": 9.433500289916992,
+          "maximum_absolute_difference_m": 24.329998016357422,
+          "suspicious_samples_over_25m_or_5x_local_gradient": 0
+        },
+        {
+          "tiles": [
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0450_6900_LAMB93_IGN69.tif",
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0600_6900_LAMB93_IGN69.tif"
+          ],
+          "valid_samples": 2000,
+          "mean_absolute_difference_m": 1.2768300771713257,
+          "p95_absolute_difference_m": 4.5724921226501465,
+          "maximum_absolute_difference_m": 31.18000030517578,
+          "suspicious_samples_over_25m_or_5x_local_gradient": 0
+        },
+        {
+          "tiles": [
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0450_7050_LAMB93_IGN69.tif",
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0450_7200_LAMB93_IGN69.tif"
+          ],
+          "valid_samples": 26,
+          "mean_absolute_difference_m": 0.9753844738006592,
+          "p95_absolute_difference_m": 4.699999809265137,
+          "maximum_absolute_difference_m": 7.029999732971191,
+          "suspicious_samples_over_25m_or_5x_local_gradient": 0
+        },
+        {
+          "tiles": [
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0450_7050_LAMB93_IGN69.tif",
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0600_7050_LAMB93_IGN69.tif"
+          ],
+          "valid_samples": 2000,
+          "mean_absolute_difference_m": 1.5046149492263794,
+          "p95_absolute_difference_m": 6.379997730255127,
+          "maximum_absolute_difference_m": 18.760009765625,
+          "suspicious_samples_over_25m_or_5x_local_gradient": 0
+        },
+        {
+          "tiles": [
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0450_7200_LAMB93_IGN69.tif",
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0600_7200_LAMB93_IGN69.tif"
+          ],
+          "valid_samples": 355,
+          "mean_absolute_difference_m": 2.8995213508605957,
+          "p95_absolute_difference_m": 9.425000190734863,
+          "maximum_absolute_difference_m": 30.420000076293945,
+          "suspicious_samples_over_25m_or_5x_local_gradient": 0
+        },
+        {
+          "tiles": [
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0600_6150_LAMB93_IGN69.tif",
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0600_6300_LAMB93_IGN69.tif"
+          ],
+          "valid_samples": 1380,
+          "mean_absolute_difference_m": 16.618690490722656,
+          "p95_absolute_difference_m": 42.18199157714844,
+          "maximum_absolute_difference_m": 73.10009765625,
+          "suspicious_samples_over_25m_or_5x_local_gradient": 4
+        },
+        {
+          "tiles": [
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0600_6300_LAMB93_IGN69.tif",
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0600_6450_LAMB93_IGN69.tif"
+          ],
+          "valid_samples": 2000,
+          "mean_absolute_difference_m": 11.20907974243164,
+          "p95_absolute_difference_m": 35.073509216308594,
+          "maximum_absolute_difference_m": 53.470001220703125,
+          "suspicious_samples_over_25m_or_5x_local_gradient": 1
+        },
+        {
+          "tiles": [
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0600_6300_LAMB93_IGN69.tif",
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0750_6300_LAMB93_IGN69.tif"
+          ],
+          "valid_samples": 653,
+          "mean_absolute_difference_m": 5.414808750152588,
+          "p95_absolute_difference_m": 20.3439998626709,
+          "maximum_absolute_difference_m": 61.19999694824219,
+          "suspicious_samples_over_25m_or_5x_local_gradient": 0
+        },
+        {
+          "tiles": [
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0600_6450_LAMB93_IGN69.tif",
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0600_6600_LAMB93_IGN69.tif"
+          ],
+          "valid_samples": 2000,
+          "mean_absolute_difference_m": 7.945896625518799,
+          "p95_absolute_difference_m": 25.733539581298828,
+          "maximum_absolute_difference_m": 62.340087890625,
+          "suspicious_samples_over_25m_or_5x_local_gradient": 1
+        },
+        {
+          "tiles": [
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0600_6450_LAMB93_IGN69.tif",
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0750_6450_LAMB93_IGN69.tif"
+          ],
+          "valid_samples": 2000,
+          "mean_absolute_difference_m": 12.74685001373291,
+          "p95_absolute_difference_m": 35.74748992919922,
+          "maximum_absolute_difference_m": 79.06001281738281,
+          "suspicious_samples_over_25m_or_5x_local_gradient": 1
+        },
+        {
+          "tiles": [
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0600_6600_LAMB93_IGN69.tif",
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0600_6750_LAMB93_IGN69.tif"
+          ],
+          "valid_samples": 2000,
+          "mean_absolute_difference_m": 2.9414854049682617,
+          "p95_absolute_difference_m": 7.850006103515625,
+          "maximum_absolute_difference_m": 25.230010986328125,
+          "suspicious_samples_over_25m_or_5x_local_gradient": 0
+        },
+        {
+          "tiles": [
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0600_6600_LAMB93_IGN69.tif",
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0750_6600_LAMB93_IGN69.tif"
+          ],
+          "valid_samples": 2000,
+          "mean_absolute_difference_m": 7.4942450523376465,
+          "p95_absolute_difference_m": 19.484981536865234,
+          "maximum_absolute_difference_m": 39.1300048828125,
+          "suspicious_samples_over_25m_or_5x_local_gradient": 0
+        },
+        {
+          "tiles": [
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0600_6750_LAMB93_IGN69.tif",
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0600_6900_LAMB93_IGN69.tif"
+          ],
+          "valid_samples": 2000,
+          "mean_absolute_difference_m": 1.234070062637329,
+          "p95_absolute_difference_m": 5.050502777099609,
+          "maximum_absolute_difference_m": 12.519989013671875,
+          "suspicious_samples_over_25m_or_5x_local_gradient": 0
+        },
+        {
+          "tiles": [
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0600_6750_LAMB93_IGN69.tif",
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0750_6750_LAMB93_IGN69.tif"
+          ],
+          "valid_samples": 2000,
+          "mean_absolute_difference_m": 2.8790152072906494,
+          "p95_absolute_difference_m": 8.821507453918457,
+          "maximum_absolute_difference_m": 29.330001831054688,
+          "suspicious_samples_over_25m_or_5x_local_gradient": 0
+        },
+        {
+          "tiles": [
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0600_6900_LAMB93_IGN69.tif",
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0600_7050_LAMB93_IGN69.tif"
+          ],
+          "valid_samples": 2000,
+          "mean_absolute_difference_m": 2.6422648429870605,
+          "p95_absolute_difference_m": 8.780999183654785,
+          "maximum_absolute_difference_m": 22.020000457763672,
+          "suspicious_samples_over_25m_or_5x_local_gradient": 0
+        },
+        {
+          "tiles": [
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0600_6900_LAMB93_IGN69.tif",
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0750_6900_LAMB93_IGN69.tif"
+          ],
+          "valid_samples": 2000,
+          "mean_absolute_difference_m": 2.371305227279663,
+          "p95_absolute_difference_m": 7.721501350402832,
+          "maximum_absolute_difference_m": 16.98999786376953,
+          "suspicious_samples_over_25m_or_5x_local_gradient": 0
+        },
+        {
+          "tiles": [
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0600_7050_LAMB93_IGN69.tif",
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0600_7200_LAMB93_IGN69.tif"
+          ],
+          "valid_samples": 1733,
+          "mean_absolute_difference_m": 1.7399654388427734,
+          "p95_absolute_difference_m": 6.812002658843994,
+          "maximum_absolute_difference_m": 19.780006408691406,
+          "suspicious_samples_over_25m_or_5x_local_gradient": 0
+        },
+        {
+          "tiles": [
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0600_7050_LAMB93_IGN69.tif",
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0750_7050_LAMB93_IGN69.tif"
+          ],
+          "valid_samples": 1867,
+          "mean_absolute_difference_m": 2.000798225402832,
+          "p95_absolute_difference_m": 6.781001091003418,
+          "maximum_absolute_difference_m": 22.790008544921875,
+          "suspicious_samples_over_25m_or_5x_local_gradient": 0
+        },
+        {
+          "tiles": [
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0750_6300_LAMB93_IGN69.tif",
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0750_6450_LAMB93_IGN69.tif"
+          ],
+          "valid_samples": 2000,
+          "mean_absolute_difference_m": 4.784335136413574,
+          "p95_absolute_difference_m": 21.895998001098633,
+          "maximum_absolute_difference_m": 55.8900146484375,
+          "suspicious_samples_over_25m_or_5x_local_gradient": 3
+        },
+        {
+          "tiles": [
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0750_6300_LAMB93_IGN69.tif",
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0900_6300_LAMB93_IGN69.tif"
+          ],
+          "valid_samples": 830,
+          "mean_absolute_difference_m": 6.954011917114258,
+          "p95_absolute_difference_m": 26.8485050201416,
+          "maximum_absolute_difference_m": 77.41000366210938,
+          "suspicious_samples_over_25m_or_5x_local_gradient": 2
+        },
+        {
+          "tiles": [
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0750_6450_LAMB93_IGN69.tif",
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0750_6600_LAMB93_IGN69.tif"
+          ],
+          "valid_samples": 2000,
+          "mean_absolute_difference_m": 7.369429588317871,
+          "p95_absolute_difference_m": 22.581016540527344,
+          "maximum_absolute_difference_m": 55.94000244140625,
+          "suspicious_samples_over_25m_or_5x_local_gradient": 0
+        },
+        {
+          "tiles": [
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0750_6450_LAMB93_IGN69.tif",
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0900_6450_LAMB93_IGN69.tif"
+          ],
+          "valid_samples": 2000,
+          "mean_absolute_difference_m": 16.615644454956055,
+          "p95_absolute_difference_m": 48.146514892578125,
+          "maximum_absolute_difference_m": 144.0,
+          "suspicious_samples_over_25m_or_5x_local_gradient": 0
+        },
+        {
+          "tiles": [
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0750_6600_LAMB93_IGN69.tif",
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0750_6750_LAMB93_IGN69.tif"
+          ],
+          "valid_samples": 2000,
+          "mean_absolute_difference_m": 3.3988852500915527,
+          "p95_absolute_difference_m": 12.260510444641113,
+          "maximum_absolute_difference_m": 30.1300048828125,
+          "suspicious_samples_over_25m_or_5x_local_gradient": 0
+        },
+        {
+          "tiles": [
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0750_6600_LAMB93_IGN69.tif",
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0900_6600_LAMB93_IGN69.tif"
+          ],
+          "valid_samples": 2000,
+          "mean_absolute_difference_m": 9.939913749694824,
+          "p95_absolute_difference_m": 31.673986434936523,
+          "maximum_absolute_difference_m": 73.22000122070312,
+          "suspicious_samples_over_25m_or_5x_local_gradient": 1
+        },
+        {
+          "tiles": [
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0750_6750_LAMB93_IGN69.tif",
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0750_6900_LAMB93_IGN69.tif"
+          ],
+          "valid_samples": 2000,
+          "mean_absolute_difference_m": 3.689939498901367,
+          "p95_absolute_difference_m": 12.723001480102539,
+          "maximum_absolute_difference_m": 25.470001220703125,
+          "suspicious_samples_over_25m_or_5x_local_gradient": 0
+        },
+        {
+          "tiles": [
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0750_6750_LAMB93_IGN69.tif",
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0900_6750_LAMB93_IGN69.tif"
+          ],
+          "valid_samples": 2000,
+          "mean_absolute_difference_m": 3.537790536880493,
+          "p95_absolute_difference_m": 12.611001014709473,
+          "maximum_absolute_difference_m": 53.240020751953125,
+          "suspicious_samples_over_25m_or_5x_local_gradient": 0
+        },
+        {
+          "tiles": [
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0750_6900_LAMB93_IGN69.tif",
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0750_7050_LAMB93_IGN69.tif"
+          ],
+          "valid_samples": 2000,
+          "mean_absolute_difference_m": 2.849705219268799,
+          "p95_absolute_difference_m": 10.460491180419922,
+          "maximum_absolute_difference_m": 29.520004272460938,
+          "suspicious_samples_over_25m_or_5x_local_gradient": 0
+        },
+        {
+          "tiles": [
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0750_6900_LAMB93_IGN69.tif",
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0900_6900_LAMB93_IGN69.tif"
+          ],
+          "valid_samples": 2000,
+          "mean_absolute_difference_m": 3.324510335922241,
+          "p95_absolute_difference_m": 13.471501350402832,
+          "maximum_absolute_difference_m": 30.459991455078125,
+          "suspicious_samples_over_25m_or_5x_local_gradient": 0
+        },
+        {
+          "tiles": [
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0750_7050_LAMB93_IGN69.tif",
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0900_7050_LAMB93_IGN69.tif"
+          ],
+          "valid_samples": 667,
+          "mean_absolute_difference_m": 3.4306304454803467,
+          "p95_absolute_difference_m": 12.122998237609863,
+          "maximum_absolute_difference_m": 31.5999755859375,
+          "suspicious_samples_over_25m_or_5x_local_gradient": 0
+        },
+        {
+          "tiles": [
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0900_6300_LAMB93_IGN69.tif",
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0900_6450_LAMB93_IGN69.tif"
+          ],
+          "valid_samples": 2000,
+          "mean_absolute_difference_m": 12.428425788879395,
+          "p95_absolute_difference_m": 39.73798370361328,
+          "maximum_absolute_difference_m": 71.07000732421875,
+          "suspicious_samples_over_25m_or_5x_local_gradient": 1
+        },
+        {
+          "tiles": [
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0900_6300_LAMB93_IGN69.tif",
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_1050_6300_LAMB93_IGN69.tif"
+          ],
+          "valid_samples": 67,
+          "mean_absolute_difference_m": 0.4380597472190857,
+          "p95_absolute_difference_m": 2.1040000915527344,
+          "maximum_absolute_difference_m": 12.470000267028809,
+          "suspicious_samples_over_25m_or_5x_local_gradient": 0
+        },
+        {
+          "tiles": [
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0900_6450_LAMB93_IGN69.tif",
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0900_6600_LAMB93_IGN69.tif"
+          ],
+          "valid_samples": 1333,
+          "mean_absolute_difference_m": 18.870925903320312,
+          "p95_absolute_difference_m": 56.410057067871094,
+          "maximum_absolute_difference_m": 122.6300048828125,
+          "suspicious_samples_over_25m_or_5x_local_gradient": 0
+        },
+        {
+          "tiles": [
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0900_6450_LAMB93_IGN69.tif",
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_1050_6450_LAMB93_IGN69.tif"
+          ],
+          "valid_samples": 667,
+          "mean_absolute_difference_m": 22.9937801361084,
+          "p95_absolute_difference_m": 49.68897247314453,
+          "maximum_absolute_difference_m": 106.469970703125,
+          "suspicious_samples_over_25m_or_5x_local_gradient": 4
+        },
+        {
+          "tiles": [
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0900_6600_LAMB93_IGN69.tif",
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0900_6750_LAMB93_IGN69.tif"
+          ],
+          "valid_samples": 667,
+          "mean_absolute_difference_m": 8.322772026062012,
+          "p95_absolute_difference_m": 24.149974822998047,
+          "maximum_absolute_difference_m": 56.3399658203125,
+          "suspicious_samples_over_25m_or_5x_local_gradient": 0
+        },
+        {
+          "tiles": [
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0900_6750_LAMB93_IGN69.tif",
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0900_6900_LAMB93_IGN69.tif"
+          ],
+          "valid_samples": 2000,
+          "mean_absolute_difference_m": 5.439924716949463,
+          "p95_absolute_difference_m": 26.25800132751465,
+          "maximum_absolute_difference_m": 61.739990234375,
+          "suspicious_samples_over_25m_or_5x_local_gradient": 1
+        },
+        {
+          "tiles": [
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0900_6900_LAMB93_IGN69.tif",
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0900_7050_LAMB93_IGN69.tif"
+          ],
+          "valid_samples": 1733,
+          "mean_absolute_difference_m": 3.878084421157837,
+          "p95_absolute_difference_m": 13.384005546569824,
+          "maximum_absolute_difference_m": 34.3699951171875,
+          "suspicious_samples_over_25m_or_5x_local_gradient": 0
+        },
+        {
+          "tiles": [
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_0900_6900_LAMB93_IGN69.tif",
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_1050_6900_LAMB93_IGN69.tif"
+          ],
+          "valid_samples": 1200,
+          "mean_absolute_difference_m": 2.776866912841797,
+          "p95_absolute_difference_m": 16.637475967407227,
+          "maximum_absolute_difference_m": 40.980010986328125,
+          "suspicious_samples_over_25m_or_5x_local_gradient": 0
+        },
+        {
+          "tiles": [
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_1050_6150_LAMB93_IGN69.tif",
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_1050_6300_LAMB93_IGN69.tif"
+          ],
+          "valid_samples": 440,
+          "mean_absolute_difference_m": 21.149587631225586,
+          "p95_absolute_difference_m": 49.18899154663086,
+          "maximum_absolute_difference_m": 83.8599853515625,
+          "suspicious_samples_over_25m_or_5x_local_gradient": 0
+        },
+        {
+          "tiles": [
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_1050_6150_LAMB93_IGN69.tif",
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_1200_6150_LAMB93_IGN69.tif"
+          ],
+          "valid_samples": 1182,
+          "mean_absolute_difference_m": 20.700525283813477,
+          "p95_absolute_difference_m": 51.58958053588867,
+          "maximum_absolute_difference_m": 87.820068359375,
+          "suspicious_samples_over_25m_or_5x_local_gradient": 1
+        },
+        {
+          "tiles": [
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_1050_6300_LAMB93_IGN69.tif",
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_1050_6450_LAMB93_IGN69.tif"
+          ],
+          "valid_samples": 80,
+          "mean_absolute_difference_m": 0.0008749999105930328,
+          "p95_absolute_difference_m": 0.0,
+          "maximum_absolute_difference_m": 0.06999999284744263,
+          "suspicious_samples_over_25m_or_5x_local_gradient": 0
+        },
+        {
+          "tiles": [
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_1050_6300_LAMB93_IGN69.tif",
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_1200_6300_LAMB93_IGN69.tif"
+          ],
+          "valid_samples": 659,
+          "mean_absolute_difference_m": 19.692729949951172,
+          "p95_absolute_difference_m": 45.832000732421875,
+          "maximum_absolute_difference_m": 80.72998046875,
+          "suspicious_samples_over_25m_or_5x_local_gradient": 2
+        },
+        {
+          "tiles": [
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_1200_6150_LAMB93_IGN69.tif",
+            "data\\altitude\\raw\\bd_alti_75m\\average\\BDALTIV2_FXX_1200_6300_LAMB93_IGN69.tif"
+          ],
+          "valid_samples": 550,
+          "mean_absolute_difference_m": 15.946089744567871,
+          "p95_absolute_difference_m": 41.18500900268555,
+          "maximum_absolute_difference_m": 68.1400146484375,
+          "suspicious_samples_over_25m_or_5x_local_gradient": 3
+        }
+      ],
+      "valid_edge_samples": 99063,
+      "mean_absolute_edge_difference_m": 5.426130771636963,
+      "p95_absolute_edge_difference_m": 23.83999252319336,
+      "maximum_absolute_edge_difference_m": 144.0,
+      "suspicious_samples_over_25m_or_5x_local_gradient": 27
+    }
+  },
+  "preview": {
+    "file": "france_altitude_250m_preview.png",
+    "width_px": 1400,
+    "height_px": 1244
+  },
+  "created_utc": "2026-12-23T08:43:24.401320+00:00",
+  "output_file": "france_altitude_250m.tif",
+  "output_size_bytes": 27321888
+}

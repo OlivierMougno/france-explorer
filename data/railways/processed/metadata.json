@@ -1,0 +1,22 @@
+{
+  "source": "liste-des-gares.geojson",
+  "selection": "voyageurs = O; fret = O est conservé",
+  "source_record_count": 6469,
+  "traveller_record_count": 3279,
+  "station_count": 2950,
+  "station_groups_with_repeated_source_records": 268,
+  "source_records_beyond_one_per_station": 329,
+  "maximum_records_per_station": 6,
+  "stations_with_multiple_communes": 12,
+  "stations_with_freight": 844,
+  "source_traveller_records_with_freight": 1018,
+  "grouping": "idgaia; code_uic en repli; ligne source si les deux identifiants sont absents",
+  "representative_point": "médiane de x_l93/y_l93 en EPSG:2154, géométrie de sortie en EPSG:4326",
+  "dispersion_metric": "distance maximale entre deux enregistrements du groupe, en EPSG:2154",
+  "dispersion_warning_threshold_m": 250.0,
+  "dispersion_warning_station_count": 56,
+  "commune_rule": "commune la plus fréquente; toutes les valeurs conservées dans communes; égalité départagée par ordre alphabétique",
+  "fallback_group_counts": {},
+  "limitation": "voyageurs = O signale un référencement voyageurs dans le jeu SNCF; cela ne prouve pas une desserte commerciale actuellement effective.",
+  "coordinate_system": "EPSG:4326 (GeoJSON geometry); x_l93/y_l93 retained in station properties for metric spatial indexing in EPSG:2154"
+}

@@ -1,0 +1,628 @@
+{
+  "source": "Météo-France, données quotidiennes SIM2 (Safran-Isba)",
+  "source_attribution": "Source : Météo-France",
+  "licence": "Licence Ouverte / Open Licence 2.0",
+  "period": {
+    "start": "2021-01-01",
+    "end": "2025-12-31",
+    "years": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ]
+  },
+  "source_files": [
+    {
+      "year": 2021,
+      "file": "data/weather/raw/QUOT_SIM2_2021.parquet",
+      "size_bytes": 85257312,
+      "rows": 3610580,
+      "dates": 365,
+      "grid_cells": 9892,
+      "row_groups": 73,
+      "variable_min": {
+        "PRENEI": 0.0,
+        "PRELIQ": 0.0,
+        "SSI": 19.8,
+        "TSUP_H": -18.3
+      },
+      "variable_max": {
+        "PRENEI": 201.2,
+        "PRELIQ": 316.5,
+        "SSI": 3451.0,
+        "TSUP_H": 39.6
+      },
+      "nonfinite_counts": {
+        "PRENEI": 0,
+        "PRELIQ": 0,
+        "SSI": 0,
+        "TSUP_H": 0
+      },
+      "negative_counts": {
+        "PRENEI": 0,
+        "PRELIQ": 0,
+        "SSI": 0,
+        "TSUP_H": 111262
+      },
+      "extrema": {
+        "PRENEI": {
+          "value": 201.2,
+          "date": "2021-12-09",
+          "LAMBX_hm": 3560,
+          "LAMBY_hm": 17610
+        },
+        "PRELIQ": {
+          "value": 316.5,
+          "date": "2021-10-03",
+          "LAMBX_hm": 7400,
+          "LAMBY_hm": 19610
+        },
+        "SSI": {
+          "value": 3451.0,
+          "date": "2021-06-26",
+          "LAMBX_hm": 10280,
+          "LAMBY_hm": 21210
+        },
+        "TSUP_H": {
+          "value": 39.6,
+          "date": "2021-08-14",
+          "LAMBX_hm": 8840,
+          "LAMBY_hm": 18650
+        }
+      }
+    },
+    {
+      "year": 2022,
+      "file": "data/weather/raw/QUOT_SIM2_2022.parquet",
+      "size_bytes": 83157191,
+      "rows": 3610580,
+      "dates": 365,
+      "grid_cells": 9892,
+      "row_groups": 73,
+      "variable_min": {
+        "PRENEI": 0.0,
+        "PRELIQ": 0.0,
+        "SSI": 24.9,
+        "TSUP_H": -18.6
+      },
+      "variable_max": {
+        "PRENEI": 107.8,
+        "PRELIQ": 188.0,
+        "SSI": 3438.9,
+        "TSUP_H": 41.1
+      },
+      "nonfinite_counts": {
+        "PRENEI": 0,
+        "PRELIQ": 0,
+        "SSI": 0,
+        "TSUP_H": 0
+      },
+      "negative_counts": {
+        "PRENEI": 0,
+        "PRELIQ": 0,
+        "SSI": 0,
+        "TSUP_H": 77411
+      },
+      "extrema": {
+        "PRENEI": {
+          "value": 107.8,
+          "date": "2022-01-09",
+          "LAMBX_hm": 4840,
+          "LAMBY_hm": 17290
+        },
+        "PRELIQ": {
+          "value": 188.0,
+          "date": "2022-03-12",
+          "LAMBX_hm": 6440,
+          "LAMBY_hm": 18490
+        },
+        "SSI": {
+          "value": 3438.9,
+          "date": "2022-06-21",
+          "LAMBX_hm": 10280,
+          "LAMBY_hm": 21210
+        },
+        "TSUP_H": {
+          "value": 41.1,
+          "date": "2022-08-12",
+          "LAMBX_hm": 6280,
+          "LAMBY_hm": 17610
+        }
+      }
+    },
+    {
+      "year": 2023,
+      "file": "data/weather/raw/QUOT_SIM2_2023.parquet",
+      "size_bytes": 84472804,
+      "rows": 3610580,
+      "dates": 365,
+      "grid_cells": 9892,
+      "row_groups": 73,
+      "variable_min": {
+        "PRENEI": 0.0,
+        "PRELIQ": 0.0,
+        "SSI": 19.6,
+        "TSUP_H": -20.6
+      },
+      "variable_max": {
+        "PRENEI": 93.8,
+        "PRELIQ": 292.5,
+        "SSI": 3446.1,
+        "TSUP_H": 42.7
+      },
+      "nonfinite_counts": {
+        "PRENEI": 0,
+        "PRELIQ": 0,
+        "SSI": 0,
+        "TSUP_H": 0
+      },
+      "negative_counts": {
+        "PRENEI": 0,
+        "PRELIQ": 0,
+        "SSI": 0,
+        "TSUP_H": 69900
+      },
+      "extrema": {
+        "PRENEI": {
+          "value": 93.8,
+          "date": "2023-01-16",
+          "LAMBX_hm": 3480,
+          "LAMBY_hm": 17770
+        },
+        "PRELIQ": {
+          "value": 292.5,
+          "date": "2023-09-15",
+          "LAMBX_hm": 6760,
+          "LAMBY_hm": 18730
+        },
+        "SSI": {
+          "value": 3446.1,
+          "date": "2023-06-17",
+          "LAMBX_hm": 10280,
+          "LAMBY_hm": 21210
+        },
+        "TSUP_H": {
+          "value": 42.7,
+          "date": "2023-08-23",
+          "LAMBX_hm": 7080,
+          "LAMBY_hm": 18730
+        }
+      }
+    },
+    {
+      "year": 2024,
+      "file": "data/weather/raw/QUOT_SIM2_2024.parquet",
+      "size_bytes": 84642200,
+      "rows": 3620472,
+      "dates": 366,
+      "grid_cells": 9892,
+      "row_groups": 73,
+      "variable_min": {
+        "PRENEI": 0.0,
+        "PRELIQ": 0.0,
+        "SSI": 19.0,
+        "TSUP_H": -15.7
+      },
+      "variable_max": {
+        "PRENEI": 127.9,
+        "PRELIQ": 493.5,
+        "SSI": 3416.4,
+        "TSUP_H": 40.0
+      },
+      "nonfinite_counts": {
+        "PRENEI": 0,
+        "PRELIQ": 0,
+        "SSI": 0,
+        "TSUP_H": 0
+      },
+      "negative_counts": {
+        "PRENEI": 0,
+        "PRELIQ": 0,
+        "SSI": 0,
+        "TSUP_H": 75152
+      },
+      "extrema": {
+        "PRENEI": {
+          "value": 127.9,
+          "date": "2024-03-09",
+          "LAMBX_hm": 7400,
+          "LAMBY_hm": 19610
+        },
+        "PRELIQ": {
+          "value": 493.5,
+          "date": "2024-10-16",
+          "LAMBX_hm": 7400,
+          "LAMBY_hm": 19610
+        },
+        "SSI": {
+          "value": 3416.4,
+          "date": "2024-06-13",
+          "LAMBX_hm": 5880,
+          "LAMBY_hm": 17130
+        },
+        "TSUP_H": {
+          "value": 40.0,
+          "date": "2024-08-11",
+          "LAMBX_hm": 3160,
+          "LAMBY_hm": 19690
+        }
+      }
+    },
+    {
+      "year": 2025,
+      "file": "data/weather/raw/QUOT_SIM2_2025.parquet",
+      "size_bytes": 83996161,
+      "rows": 3610580,
+      "dates": 365,
+      "grid_cells": 9892,
+      "row_groups": 73,
+      "variable_min": {
+        "PRENEI": 0.0,
+        "PRELIQ": 0.0,
+        "SSI": 20.7,
+        "TSUP_H": -16.5
+      },
+      "variable_max": {
+        "PRENEI": 111.1,
+        "PRELIQ": 196.5,
+        "SSI": 3439.5,
+        "TSUP_H": 42.4
+      },
+      "nonfinite_counts": {
+        "PRENEI": 0,
+        "PRELIQ": 0,
+        "SSI": 0,
+        "TSUP_H": 0
+      },
+      "negative_counts": {
+        "PRENEI": 0,
+        "PRELIQ": 0,
+        "SSI": 0,
+        "TSUP_H": 62685
+      },
+      "extrema": {
+        "PRENEI": {
+          "value": 111.1,
+          "date": "2025-04-16",
+          "LAMBX_hm": 9720,
+          "LAMBY_hm": 20410
+        },
+        "PRELIQ": {
+          "value": 196.5,
+          "date": "2025-12-15",
+          "LAMBX_hm": 6440,
+          "LAMBY_hm": 18490
+        },
+        "SSI": {
+          "value": 3439.5,
+          "date": "2025-06-21",
+          "LAMBX_hm": 10280,
+          "LAMBY_hm": 21210
+        },
+        "TSUP_H": {
+          "value": 42.4,
+          "date": "2025-08-16",
+          "LAMBX_hm": 6600,
+          "LAMBY_hm": 18170
+        }
+      }
+    }
+  ],
+  "schema": {
+    "columns": [
+      "LAMBX",
+      "LAMBY",
+      "DATE",
+      "PRENEI",
+      "PRELIQ",
+      "T",
+      "FF",
+      "Q",
+      "DLI",
+      "SSI",
+      "HU",
+      "EVAP",
+      "ETP",
+      "PE",
+      "SWI",
+      "SSWI_10J",
+      "DRAINC",
+      "RUNC",
+      "RESR_NEIGE",
+      "RESR_NEIGE6",
+      "HTEURNEIGE",
+      "HTEURNEIGE6",
+      "HTEURNEIGEX",
+      "SNOW_FRAC",
+      "ECOULEMENT",
+      "WG_RACINE",
+      "WGI_RACINE",
+      "TINF_H",
+      "TSUP_H"
+    ],
+    "types": {
+      "LAMBX": "double",
+      "LAMBY": "int64",
+      "DATE": "date32[day]",
+      "PRENEI": "double",
+      "PRELIQ": "double",
+      "T": "double",
+      "FF": "double",
+      "Q": "double",
+      "DLI": "double",
+      "SSI": "double",
+      "HU": "double",
+      "EVAP": "double",
+      "ETP": "double",
+      "PE": "double",
+      "SWI": "double",
+      "SSWI_10J": "double",
+      "DRAINC": "double",
+      "RUNC": "double",
+      "RESR_NEIGE": "double",
+      "RESR_NEIGE6": "double",
+      "HTEURNEIGE": "double",
+      "HTEURNEIGE6": "double",
+      "HTEURNEIGEX": "double",
+      "SNOW_FRAC": "double",
+      "ECOULEMENT": "double",
+      "WG_RACINE": "double",
+      "WGI_RACINE": "double",
+      "TINF_H": "double",
+      "TSUP_H": "double"
+    },
+    "schemas_identical": true
+  },
+  "grid": {
+    "cell_count": 9892,
+    "key": [
+      "LAMBX_hm",
+      "LAMBY_hm"
+    ],
+    "source_coordinate_system": "Lambert II étendu, hectomètres (official SIM parameter documentation)",
+    "source_coordinate_epsg": "EPSG:27572, pending cross-check against the authoritative grid sidecar",
+    "same_coordinate_set_all_years": true,
+    "daily_rows_per_cell": "exactly one for each calendar date in each year"
+  },
+  "indicators": {
+    "precipitation_liquid_mean_annual_mm": {
+      "unit": "mm/an",
+      "formula": "mean_y(sum_d(PRELIQ)) for y=2021..2025",
+      "source_column": "PRELIQ",
+      "scale_factor": 1,
+      "precision": "float64 accumulation of source doubles"
+    },
+    "precipitation_solid_mean_annual_mm": {
+      "unit": "mm/an",
+      "formula": "mean_y(sum_d(PRENEI)) for y=2021..2025",
+      "source_column": "PRENEI",
+      "scale_factor": 1,
+      "precision": "float64 accumulation of source doubles"
+    },
+    "solar_radiation_mean_annual_MJ_m2": {
+      "unit": "MJ/m²/an",
+      "formula": "mean_y(sum_d(SSI) * 0.01) for y=2021..2025",
+      "source_column": "SSI",
+      "source_unit": "J/cm²/day",
+      "conversion_factor": 0.01,
+      "precision": "float64 accumulation of source doubles"
+    },
+    "temperature_max_2021_2025_C": {
+      "unit": "°C",
+      "formula": "max over all TSUP_H records from 2021-01-01 through 2025-12-31",
+      "source_column": "TSUP_H",
+      "scale_factor": 1
+    }
+  },
+  "statistics": {
+    "precipitation_liquid_mean_annual_mm": {
+      "min": 354.12,
+      "max": 2114.519999999999,
+      "mean": 879.3412151233326,
+      "unit": "mm/an"
+    },
+    "precipitation_solid_mean_annual_mm": {
+      "min": 0.0,
+      "max": 2207.9599999999987,
+      "mean": 68.40985240598464,
+      "unit": "mm/an"
+    },
+    "solar_radiation_mean_annual_MJ_m2": {
+      "min": 3151.9734000000003,
+      "max": 6485.726000000004,
+      "mean": 4562.346849332795,
+      "unit": "MJ/m²/an"
+    },
+    "temperature_max_2021_2025_C": {
+      "min": 14.2,
+      "max": 42.7,
+      "mean": 36.622786089769505,
+      "unit": "°C"
+    }
+  },
+  "quality_checks": {
+    "rows_total": 18062792,
+    "unique_cells": 9892,
+    "all_9892_cells_present": true,
+    "each_cell_has_all_five_years": true,
+    "each_cell_has_one_row_per_day": true,
+    "source_nulls_in_target_columns": 0,
+    "source_nonfinite_in_target_columns": 0,
+    "negative_precipitation_or_radiation_values": 0,
+    "manual_sample_checks": [
+      {
+        "LAMBX_hm": 600,
+        "LAMBY_hm": 24010,
+        "daily_rows_by_year": {
+          "2021": 365,
+          "2022": 365,
+          "2023": 365,
+          "2024": 366,
+          "2025": 365
+        },
+        "five_annual_liquid_precipitation_sums_mm": [
+          785.8,
+          729.9000000000001,
+          879.5,
+          912.1000000000001,
+          867.1999999999999
+        ],
+        "five_annual_solid_precipitation_sums_mm": [
+          1.5999999999999999,
+          0.0,
+          0.0,
+          0.1,
+          0.0
+        ],
+        "five_annual_solar_sums_MJ_m2": [
+          3098.8070000000002,
+          3617.6,
+          3134.795,
+          2963.652,
+          3333.1990000000005
+        ],
+        "five_annual_temperature_maxima_C": [
+          30.5,
+          37.8,
+          30.8,
+          31.2,
+          31.7
+        ],
+        "final_liquid_precipitation_mean_mm_per_year": 834.9,
+        "final_solid_precipitation_mean_mm_per_year": 0.33999999999999997,
+        "final_solar_mean_MJ_m2_per_year": 3229.6106000000004,
+        "final_temperature_max_C": 37.8,
+        "comparison": "independent filtered Parquet reads match batch aggregation"
+      },
+      {
+        "LAMBX_hm": 7400,
+        "LAMBY_hm": 19610,
+        "daily_rows_by_year": {
+          "2021": 365,
+          "2022": 365,
+          "2023": 365,
+          "2024": 366,
+          "2025": 365
+        },
+        "five_annual_liquid_precipitation_sums_mm": [
+          1998.3999999999996,
+          1370.2,
+          1480.2999999999997,
+          3005.4000000000005,
+          2605.7
+        ],
+        "five_annual_solid_precipitation_sums_mm": [
+          95.30000000000001,
+          219.00000000000003,
+          48.7,
+          391.20000000000005,
+          311.99999999999994
+        ],
+        "five_annual_solar_sums_MJ_m2": [
+          5998.6089999999995,
+          6373.571000000001,
+          6067.219000000002,
+          5799.479,
+          6105.262
+        ],
+        "five_annual_temperature_maxima_C": [
+          28.4,
+          30.5,
+          33.1,
+          29.6,
+          30.3
+        ],
+        "final_liquid_precipitation_mean_mm_per_year": 2092.0,
+        "final_solid_precipitation_mean_mm_per_year": 213.24,
+        "final_solar_mean_MJ_m2_per_year": 6068.8279999999995,
+        "final_temperature_max_C": 33.1,
+        "comparison": "independent filtered Parquet reads match batch aggregation"
+      },
+      {
+        "LAMBX_hm": 11960,
+        "LAMBY_hm": 17450,
+        "daily_rows_by_year": {
+          "2021": 365,
+          "2022": 365,
+          "2023": 365,
+          "2024": 366,
+          "2025": 365
+        },
+        "five_annual_liquid_precipitation_sums_mm": [
+          799.8,
+          373.1,
+          476.7,
+          779.0999999999999,
+          684.5
+        ],
+        "five_annual_solid_precipitation_sums_mm": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "five_annual_solar_sums_MJ_m2": [
+          5399.982,
+          5974.265,
+          5736.904,
+          5692.906999999999,
+          5601.272
+        ],
+        "five_annual_temperature_maxima_C": [
+          34.8,
+          35.1,
+          36.4,
+          35.2,
+          37.1
+        ],
+        "final_liquid_precipitation_mean_mm_per_year": 622.64,
+        "final_solid_precipitation_mean_mm_per_year": 0.0,
+        "final_solar_mean_MJ_m2_per_year": 5681.066,
+        "final_temperature_max_C": 37.1,
+        "comparison": "independent filtered Parquet reads match batch aggregation"
+      }
+    ],
+    "extreme_values_retained": true,
+    "precipitation_split": {
+      "liquid_column": "precipitation_liquid_mean_annual_mm",
+      "solid_column": "precipitation_solid_mean_annual_mm",
+      "source_columns": {
+        "liquid": "PRELIQ",
+        "solid": "PRENEI"
+      },
+      "note": "Liquid and solid precipitation are aggregated independently; no combined column is produced."
+    }
+  },
+  "geometry": {
+    "status": "blocked_geometry_not_created",
+    "reference_layers_examined": [
+      {
+        "name": "SIM2.shp",
+        "url": "https://meteofrance.s3.sbg.io.cloud.ovh.net/data/REF_CC/SIM/Shapefile/SIM2.shp",
+        "geometry": "Point",
+        "features": 8813,
+        "crs_file": "SIM2.prj declares NTF Lambert II étendu, metre units",
+        "key_coverage": "8813 of these point coordinates match the Parquet LAMBX/LAMBY pairs as stored",
+        "note": "The shape coordinates are numerically in hectometres although the PRJ declares metres; no DBF attributes were supplied."
+      },
+      {
+        "name": "SHP_SIM_FRANCE.shp",
+        "url": "https://meteofrance.s3.sbg.io.cloud.ovh.net/data/REF_CC/SIM/Shapefile/SHP_SIM_FRANCE.shp",
+        "geometry": "Point",
+        "features": 8981,
+        "crs_file": "No PRJ sidecar; geometry matches lat_dg/lon_dg, likely WGS84 but not formally declared",
+        "key_coverage": "8981 exact LAMBX/LAMBY matches; 911 Parquet cells are absent"
+      }
+    ],
+    "reason": "Neither examined layer provides polygons for all 9892 Parquet cells. A GeoPackage is not generated until an authoritative complete geometry source is confirmed."
+  },
+  "outputs": {
+    "metrics_parquet": "data/weather/processed/climate_metrics_2021_2025.parquet",
+    "geopackage": null,
+    "geopackage_reason": "Neither examined layer provides polygons for all 9892 Parquet cells. A GeoPackage is not generated until an authoritative complete geometry source is confirmed."
+  },
+  "processed_at_utc": "2026-12-26T10:27:34.869121+00:00"
+}

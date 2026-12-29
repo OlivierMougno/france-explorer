@@ -1,0 +1,122 @@
+{
+  "aggregations": {
+    "13055": {
+      "method": "Moyenne pondérée par la population standardisée 2022 (colonne G).",
+      "source_codes": [
+        "13201",
+        "13202",
+        "13203",
+        "13204",
+        "13205",
+        "13206",
+        "13207",
+        "13208",
+        "13209",
+        "13210",
+        "13211",
+        "13212",
+        "13213",
+        "13214",
+        "13215",
+        "13216"
+      ]
+    },
+    "69123": {
+      "method": "Moyenne pondérée par la population standardisée 2022 (colonne G).",
+      "source_codes": [
+        "69381",
+        "69382",
+        "69383",
+        "69384",
+        "69385",
+        "69386",
+        "69387",
+        "69388",
+        "69389"
+      ]
+    },
+    "75056": {
+      "method": "Moyenne pondérée par la population standardisée 2022 (colonne G).",
+      "source_codes": [
+        "75101",
+        "75102",
+        "75103",
+        "75104",
+        "75105",
+        "75106",
+        "75107",
+        "75108",
+        "75109",
+        "75110",
+        "75111",
+        "75112",
+        "75113",
+        "75114",
+        "75115",
+        "75116",
+        "75117",
+        "75118",
+        "75119",
+        "75120"
+      ]
+    }
+  },
+  "base_codes_without_apl": [
+    "15031",
+    "15035",
+    "15047",
+    "15171",
+    "55039",
+    "55050",
+    "55139",
+    "55189",
+    "55239",
+    "55307"
+  ],
+  "base_commune_count": 34746,
+  "columns": {
+    "62_or_less": "E",
+    "global": "C",
+    "standardized_population_weight": "G"
+  },
+  "indicator_year": 2024,
+  "interpretation": {
+    "2_5_to_4": "Moyennement doté",
+    "above_4": "Suffisamment doté",
+    "age_reference": "62 ans, âge de référence retenu pour l’indicateur",
+    "source_label": "Drees, chiffres 2024",
+    "under_2_5": "Sous-doté"
+  },
+  "invalid_apl_codes": [],
+  "matched_commune_count": 34736,
+  "missing_values": "Les communes absentes du ODS ou sans valeur exploitable ont des champs vides et sont exclues lorsque le filtre APL est actif.",
+  "output_commune_count": 34746,
+  "source": "data\\apl\\raw\\Indicateur d'APL aux médecins généralistes.ods",
+  "source_rows": 34890,
+  "source_sha256": "b67771121e3b45b131b2ccf215b8bfa0e5a61fb1cc2321b638123fa639311551",
+  "source_sheet": "APL 2024",
+  "unit": "Consultations/visites accessibles par habitant standardisé",
+  "unmatched_by_reason": {
+    "non_metropolitan": 112
+  },
+  "unmatched_count": 112,
+  "valid_apl_62_count": 34736,
+  "valid_apl_count": 34736,
+  "weighted_means": {
+    "metropolitan_source": {
+      "apl_62_or_less": 2.9043668758436385,
+      "apl_generalists": 3.708566112173041,
+      "weight": "Population standardisée 2022 (colonne G)"
+    },
+    "processed_metropolitan": {
+      "apl_62_or_less": 2.9043668758436385,
+      "apl_generalists": 3.708566112173041,
+      "weight": "Population standardisée 2022 (colonne G)"
+    },
+    "source_all": {
+      "apl_62_or_less": 2.9072467319496913,
+      "apl_generalists": 3.72164618407559,
+      "weight": "Population standardisée 2022 (colonne G)"
+    }
+  }
+}

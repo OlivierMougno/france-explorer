@@ -1,0 +1,38 @@
+{
+  "source": "OpenStreetMap via Overpass API",
+  "source_file": "data/waterfalls/raw/osm_waterfalls.json",
+  "source_timestamp_utc": "2026-12-23T22:40:35Z",
+  "processed_at_utc": "2026-12-23T23:20:14.300376+00:00",
+  "license": "Open Database License (ODbL) 1.0",
+  "attribution": "© OpenStreetMap contributors",
+  "rules": {
+    "included": "node portant waterway=waterfall",
+    "ways": "conservés dans anomalies.csv; jamais convertis en points",
+    "artificial": "exclusion uniquement si waterfall=artificial",
+    "deduplication": "aucune fusion automatique; tous les nœuds gardent leurs coordonnées d’origine",
+    "height_width": "valeurs métriques simples converties en mètres; valeurs absentes conservées inconnues; valeurs non interprétées gardées brutes",
+    "no_minimum_measurement": true
+  },
+  "counts": {
+    "initial_objects": 2855,
+    "nodes_waterway_waterfall": 2785,
+    "ways": 70,
+    "relations": 0,
+    "explicit_artificial_excluded": 2,
+    "suspected_artificial_kept": 5,
+    "automatic_merges": 0,
+    "same_name_nearby_pairs": 28,
+    "repeated_wikidata_pairs": 3,
+    "spatial_coincidence_pairs": 34,
+    "final_cascades": 2783,
+    "height_known": 323,
+    "height_unknown": 2460,
+    "height_more_than_5m": 179,
+    "height_approximate": 1,
+    "height_unparsed": 0,
+    "width_known": 93,
+    "width_unparsed": 0,
+    "named_nodes": 1057,
+    "named_all_objects": 1083
+  }
+}
