@@ -30,12 +30,12 @@ export const aplFilter = {
         </div>
         <input class="apl-range" data-bound="min" type="range" min="${APL_MIN}" max="${APL_MAX}" step="${APL_STEP}" value="${APL_DEFAULT_MIN}" aria-label="Curseur APL minimum" />
         <input class="apl-range" data-bound="max" type="range" min="${APL_MIN}" max="${APL_MAX}" step="${APL_STEP}" value="${APL_DEFAULT_MAX}" aria-label="Curseur APL maximum" />
-        <label class="apl-under62-toggle"><input class="apl-under62" type="checkbox" /> <span>Prendre en compte seulement les médecins ≤ 62 ans</span></label>
+        <label class="apl-under62-toggle"><input class="apl-under62" type="checkbox" /> <span>Prendre en compte seulement les médecins de moins de 62 ans</span></label>
         <div class="apl-info">
           <span class="apl-info-trigger" tabindex="0" aria-describedby="apl-info-panel">Explication APL <span class="apl-info-icon" aria-hidden="true">i</span></span>
           <span class="apl-info-panel" id="apl-info-panel" role="tooltip">
             <strong>APL : consultations/visites accessibles par habitant standardisé.</strong>
-            <span>&lt; 2,5 : Sous-doté · 2,5 à 4 : Moyennement doté · &gt; 4 : Suffisamment doté.</span>
+            <span>&lt; 2,5 : Sous-doté ; 2,5 à 4 : Moyennement doté ; &gt; 4 : Suffisamment doté.</span>
             <span>Le seuil de 62 ans correspond à l’âge légal de la retraite en France.</span>
             <span>Source : Drees, chiffres 2024.</span>
           </span>
@@ -51,7 +51,6 @@ export const aplFilter = {
     const status = card.querySelector('.apl-status');
     const means = card.querySelector('.apl-means');
     let enabled = false;
-    let timer;
 
     const formatApl = (value) => new Intl.NumberFormat('fr-FR', {
       maximumFractionDigits: 2,
@@ -87,33 +86,30 @@ export const aplFilter = {
       minimum: parseAplNumber(card.querySelector('.apl-number[data-bound="min"]').value),
       maximum: parseAplNumber(card.querySelector('.apl-number[data-bound="max"]').value),
     });
-    const updateStatus = () => {
+    const validate = () => {
       const { minimum, maximum } = values();
       const valid = Number.isFinite(minimum) && Number.isFinite(maximum)
         && minimum >= APL_MIN && maximum <= APL_MAX && minimum <= maximum;
       numbers.forEach((input) => input.setCustomValidity(valid ? '' : 'Saisissez une plage APL entre 0 et 10.'));
-      if (!valid) {
-        status.textContent = 'La plage APL doit rester comprise entre 0 et 10.';
-        return false;
-      }
-      const label = under62.checked ? 'APL médecins ≤ 62 ans' : 'APL médecins généralistes';
-      status.textContent = `${label} : ${minimum}–${maximum}${enabled ? ' · mise à jour des zones…' : ' · critère désactivé'}`;
-      return true;
+      if (!valid) status.textContent = 'La plage APL doit rester comprise entre 0 et 10.';
+      return valid;
     };
+    const statusLabel = () => under62.checked ? 'APL médecins ≤ 62 ans' : 'APL médecins généralistes';
     const publish = () => {
-      if (!updateStatus()) return;
-      if (!enabled) return;
+      if (!validate()) return enabled ? false : true;
       const { minimum, maximum } = values();
-      criteriaOverlay.setCriterion('apl', {
+      if (!enabled) {
+        status.textContent = `${statusLabel()} : ${minimum}–${maximum} · critère désactivé`;
+        return true;
+      }
+      criteriaOverlay.stageCriterion('apl', {
         enabled: true,
         minimum,
         maximum,
         under62: under62.checked,
       });
-    };
-    const schedule = () => {
-      clearTimeout(timer);
-      timer = setTimeout(publish, 500);
+      status.textContent = `Modification en attente : ${statusLabel()} ${minimum}–${maximum}.`;
+      return true;
     };
     const sync = (source) => {
       const parsed = parseAplNumber(source.value);
@@ -126,25 +122,34 @@ export const aplFilter = {
               : String(parsed).replace('.', ',');
           });
       }
-      schedule();
+      return publish();
     };
 
-    numbers.forEach((input) => input.addEventListener('input', () => sync(input)));
-    sliders.forEach((input) => input.addEventListener('input', () => sync(input)));
-    under62.addEventListener('change', () => {
-      updateMeanLabel();
-      if (enabled) publish();
-      else updateStatus();
-    });
-    toggle.addEventListener('change', () => {
-      enabled = toggle.checked;
-      card.classList.toggle('is-active', enabled);
-      if (enabled) {
-        publish();
-      } else {
-        criteriaOverlay.setCriterion('apl', { enabled: false });
-        updateStatus();
-      }
-    });
+    return {
+      input(event) {
+        if (!numbers.includes(event.target) && !sliders.includes(event.target)) return true;
+        return sync(event.target);
+      },
+      change(event) {
+        if (event.target !== under62) return true;
+        updateMeanLabel();
+        return publish();
+      },
+      toggle(checked) {
+        enabled = checked;
+        toggle.checked = checked;
+        if (!enabled) {
+          criteriaOverlay.stageCriterion('apl', { enabled: false });
+          return publish();
+        }
+        if (!validate()) {
+          enabled = false;
+          toggle.checked = false;
+          criteriaOverlay.stageCriterion('apl', { enabled: false });
+          return true;
+        }
+        return publish();
+      },
+    };
   },
 };

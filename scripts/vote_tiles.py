@@ -17,12 +17,16 @@ from shapely.ops import unary_union
 try:
     from .commune_index import commune_index
     from .vote_index import vote_index
+    from .single_flight import SingleFlight
 except ImportError:  # Running this file directly from the scripts directory.
     from commune_index import commune_index
     from vote_index import vote_index
+    from single_flight import SingleFlight
 
 
 _TO_3857 = Transformer.from_crs("EPSG:2154", "EPSG:3857", always_xy=True)
+COMMUNE_RASTER_BATCH_SIZE = 512
+COMMUNE_MASK_CACHE_SIZE = 128
 
 
 def _polygon_parts(geometry):
@@ -66,6 +70,7 @@ class CommuneTileMasker:
     def __init__(self, communes, selected_codes):
         self.communes = communes
         self._selected_codes = selected_codes
+        self._single_flight = SingleFlight()
 
     def mask(self, left: float, bottom: float, right: float, top: float, selector, size: int = 256):
         try:
@@ -74,8 +79,14 @@ class CommuneTileMasker:
             raise ValueError("Le sélecteur communal doit être hachable") from error
         return self._mask_cached(left, bottom, right, top, selector, size)
 
-    @lru_cache(maxsize=256)
+    @lru_cache(maxsize=COMMUNE_MASK_CACHE_SIZE)
     def _mask_cached(self, left: float, bottom: float, right: float, top: float, selector, size: int):
+        return self._single_flight.run(
+            (left, bottom, right, top, selector, size),
+            lambda: self._mask_uncached(left, bottom, right, top, selector, size),
+        )
+
+    def _mask_uncached(self, left: float, bottom: float, right: float, top: float, selector, size: int):
         if size <= 0:
             raise ValueError("La taille de tuile doit être positive")
         selected_codes = self._selected_codes(selector)
@@ -86,7 +97,7 @@ class CommuneTileMasker:
             "EPSG:3857", "EPSG:2154", left, bottom, right, top, densify_pts=21,
         )
         tile_box = box(*bounds_l93)
-        shapes = []
+        candidates = []
         for candidate in self.communes.tree.query(tile_box):
             geometry_index = int(candidate)
             feature_index = self.communes.feature_indices[geometry_index]
@@ -94,21 +105,26 @@ class CommuneTileMasker:
             if code not in selected_codes:
                 continue
             geometry = self.communes.geometries[geometry_index]
-            if not geometry.intersects(tile_box):
-                continue
-            projected = transform_geometry(geometry, _TO_3857.transform, interleaved=False)
-            shapes.append((_rasterizable(projected, code), 1))
+            if geometry.intersects(tile_box):
+                candidates.append((geometry, code))
 
-        if not shapes:
+        if not candidates:
             return np.zeros((size, size), dtype=bool)
-        mask = rasterize(
-            shapes,
-            out_shape=(size, size),
-            transform=from_bounds(left, bottom, right, top, size, size),
-            fill=0,
-            dtype="uint8",
-            all_touched=False,
-        ).astype(bool)
+        mask = np.zeros((size, size), dtype=bool)
+        tile_transform = from_bounds(left, bottom, right, top, size, size)
+        for batch_start in range(0, len(candidates), COMMUNE_RASTER_BATCH_SIZE):
+            shapes = []
+            for geometry, code in candidates[batch_start:batch_start + COMMUNE_RASTER_BATCH_SIZE]:
+                projected = transform_geometry(geometry, _TO_3857.transform, interleaved=False)
+                shapes.append((_rasterizable(projected, code), 1))
+            mask |= rasterize(
+                shapes,
+                out_shape=(size, size),
+                transform=tile_transform,
+                fill=0,
+                dtype="uint8",
+                all_touched=False,
+            ).astype(bool)
         mask.setflags(write=False)
         return mask
 

@@ -12,12 +12,18 @@ import pyarrow.parquet as pq
 from pyproj import Transformer
 from scipy.spatial import cKDTree
 
+try:
+    from .single_flight import SingleFlight
+except ImportError:  # Running this file directly from the scripts directory.
+    from single_flight import SingleFlight
+
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 CLIMATE_METRICS = PROJECT_ROOT / "data" / "weather" / "processed" / "climate_metrics_2021_2025.parquet"
 FRANCE_BOUNDARY = PROJECT_ROOT / "data" / "weather" / "processed" / "france_metropole_boundary.geojson"
 MAX_ASSIGNMENT_DISTANCE_M = 5_700.0
 EXPECTED_POINT_COUNT = 9_892
+FRANCE_MASK_CACHE_SIZE = 128
 
 VARIABLES = {
     "precipitation_liquid": {
@@ -51,6 +57,7 @@ _INDEX_LOCK = Lock()
 _FRANCE_GEOMETRY_3857 = None
 _FRANCE_GEOMETRY_2154 = None
 _FRANCE_GEOMETRY_LOCK = Lock()
+_FRANCE_MASK_FLIGHT = SingleFlight()
 
 
 def france_geometry(target_crs: str):
@@ -79,18 +86,27 @@ def france_geometry(target_crs: str):
     return cached
 
 
-@lru_cache(maxsize=512)
-def france_tile_mask(left: float, bottom: float, right: float, top: float, size: int = 256):
-    """Rasterize the national boundary at tile pixel centers in Web Mercator."""
+def _france_tile_mask_uncached(left: float, bottom: float, right: float, top: float, size: int):
     from rasterio.features import geometry_mask
     from rasterio.transform import from_bounds
 
-    return geometry_mask(
+    mask = geometry_mask(
         [france_geometry("EPSG:3857")],
         out_shape=(size, size),
         transform=from_bounds(left, bottom, right, top, size, size),
         all_touched=False,
         invert=True,
+    )
+    mask.setflags(write=False)
+    return mask
+
+
+@lru_cache(maxsize=FRANCE_MASK_CACHE_SIZE)
+def france_tile_mask(left: float, bottom: float, right: float, top: float, size: int = 256):
+    """Rasterize the national boundary at tile pixel centers in Web Mercator."""
+    return _FRANCE_MASK_FLIGHT.run(
+        (left, bottom, right, top, size),
+        lambda: _france_tile_mask_uncached(left, bottom, right, top, size),
     )
 
 
@@ -176,16 +192,40 @@ def climate_index() -> ClimateIndex:
     return _INDEX
 
 
-def climate_pixels(index: ClimateIndex, x_l93, y_l93, variable: str | None = None):
-    """Return nearest values for one or all indicators with one vectorized lookup."""
-    if variable is not None and variable not in VARIABLES:
-        raise ValueError(f"Variable climatique inconnue: {variable}")
-    points = np.column_stack((x_l93, y_l93))
+def climate_pixels_from_points(
+    index: ClimateIndex,
+    points,
+    variable: str | None = None,
+    variables=None,
+):
+    """Return nearest values from precomputed points with one KD-tree lookup."""
+    if variable is not None and variables is not None:
+        raise ValueError("Utiliser variable ou variables, pas les deux")
+    if variable is not None:
+        if variable not in VARIABLES:
+            raise ValueError(f"Variable climatique inconnue: {variable}")
+        names = (variable,)
+    elif variables is not None:
+        names = tuple(variables)
+        unknown = [name for name in names if name not in VARIABLES]
+        if unknown:
+            raise ValueError(f"Variables climatiques inconnues: {unknown}")
+    else:
+        names = tuple(index.values)
+
     distances, indices = index.tree.query(points, k=1, p=2, workers=1)
     valid = np.isfinite(distances) & (distances <= MAX_ASSIGNMENT_DISTANCE_M)
     nearest = (
         index.values[variable][indices]
         if variable is not None
-        else {name: values[indices] for name, values in index.values.items()}
+        else {name: index.values[name][indices] for name in names}
     )
     return nearest, valid, distances
+
+
+def climate_pixels(index: ClimateIndex, x_l93, y_l93, variable: str | None = None):
+    """Return nearest values for one or all indicators with one vectorized lookup."""
+    if variable is not None and variable not in VARIABLES:
+        raise ValueError(f"Variable climatique inconnue: {variable}")
+    points = np.column_stack((x_l93, y_l93))
+    return climate_pixels_from_points(index, points, variable=variable)

@@ -79,14 +79,14 @@ export function createPointInspector(map, {
       formatNumber(data.apl_value, 2),
     );
     addRow(content, 'Score extrême droite', formatValue(data.extreme_right_pct, '%', 1));
-    addRow(content, 'Altitude (pixel 250 m)', formatValue(data.altitude_m, 'm', 1));
+    addRow(content, 'Altitude', formatValue(data.altitude_m, 'm', 1));
 
     const climateValues = data.climate || {};
     const climateAvailable = climateValues.available === true;
-    addRow(content, 'Précipitations liquides', climateAvailable
+    addRow(content, 'Pluie', climateAvailable
       ? formatValue(climateValues.precipitation_liquid_mm_per_year, 'mm/an')
       : 'Non disponible');
-    addRow(content, 'Précipitations solides (neige)', climateAvailable
+    addRow(content, 'Neige', climateAvailable
       ? formatValue(climateValues.precipitation_solid_mm_per_year, 'mm/an')
       : 'Non disponible');
     addRow(content, 'Rayonnement solaire', climateAvailable

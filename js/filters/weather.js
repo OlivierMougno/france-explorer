@@ -58,13 +58,12 @@ function createClimateFilter(metric) {
       const sliders = [...card.querySelectorAll('.weather-range')];
       const status = card.querySelector('.weather-status');
       let enabled = false;
-      let timer;
 
       const values = () => ({
         minimum: key === 'temperature' ? metric.minimum : Number(card.querySelector('.weather-number[data-bound="min"]').value),
         maximum: Number(card.querySelector('.weather-number[data-bound="max"]').value),
       });
-      const publish = () => {
+      const validate = () => {
         const { minimum, maximum } = values();
         const valid = Number.isFinite(minimum) && Number.isFinite(maximum)
           && minimum >= metric.minimum && maximum <= metric.maximum && minimum <= maximum;
@@ -73,32 +72,53 @@ function createClimateFilter(metric) {
           status.textContent = key === 'temperature'
             ? `Le maximum doit rester compris entre ${metric.minimum} et ${metric.maximum} ${metric.unit}.`
             : `La plage doit rester comprise entre ${metric.minimum} et ${metric.maximum} ${metric.unit}.`;
-          return;
         }
-        status.textContent = `${key === 'temperature' ? `Maximum ${maximum}` : `${minimum}–${maximum}`} ${metric.unit}${enabled ? ' · mise à jour des zones…' : ' · critère désactivé'}`;
-        if (enabled) criteriaOverlay.setCriterion(key, { enabled: true, minimum, maximum });
+        return valid;
       };
-      const schedule = () => {
-        clearTimeout(timer);
-        timer = setTimeout(publish, 500);
+      const statusText = ({ minimum, maximum }) => key === 'temperature'
+        ? `Maximum ${maximum} ${metric.unit}`
+        : `${minimum}–${maximum} ${metric.unit}`;
+      const publish = () => {
+        if (!validate()) return enabled ? false : true;
+        const range = values();
+        if (!enabled) {
+          status.textContent = `${statusText(range)} · critère désactivé`;
+          return true;
+        }
+        criteriaOverlay.stageCriterion(key, { enabled: true, ...range });
+        status.textContent = `Modification en attente : ${statusText(range)}.`;
+        return true;
       };
       const sync = (source) => {
-        [...numbers, ...sliders].filter((input) => input.dataset.bound === source.dataset.bound)
+        [...numbers, ...sliders]
+          .filter((input) => input !== source && input.dataset.bound === source.dataset.bound)
           .forEach((input) => { input.value = source.value; });
-        schedule();
+        return publish();
       };
-      numbers.forEach((input) => input.addEventListener('input', () => sync(input)));
-      sliders.forEach((input) => input.addEventListener('input', () => sync(input)));
-      toggle.addEventListener('change', () => {
-        enabled = toggle.checked;
-        card.classList.toggle('is-active', enabled);
-        const { minimum, maximum } = values();
-        if (enabled) publish();
-        else {
-          criteriaOverlay.setCriterion(key, { enabled: false });
-          status.textContent = `${minimum}–${maximum} ${metric.unit} · critère désactivé`;
-        }
-      });
+
+      return {
+        input(event) {
+          if (!numbers.includes(event.target) && !sliders.includes(event.target)) return true;
+          return sync(event.target);
+        },
+        toggle(checked) {
+          enabled = checked;
+          toggle.checked = checked;
+          if (!enabled) {
+            criteriaOverlay.stageCriterion(key, { enabled: false });
+            const range = values();
+            status.textContent = `${statusText(range)} · critère désactivé`;
+            return true;
+          }
+          if (!validate()) {
+            enabled = false;
+            toggle.checked = false;
+            criteriaOverlay.stageCriterion(key, { enabled: false });
+            return true;
+          }
+          return publish();
+        },
+      };
     },
   };
 }

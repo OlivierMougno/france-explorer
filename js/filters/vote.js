@@ -17,19 +17,14 @@ export const voteFilter = {
       <div class="vote-controls">
         <label class="vote-field" for="vote-max-number">
           <span>Maximum extrême droite</span>
-          <span class="vote-input-wrap">
-            <input class="vote-number" id="vote-max-number" type="number"
-              min="${MINIMUM_MAX}" max="${MAXIMUM_MAX}" step="${MAX_STEP}" value="${DEFAULT_MAX}"
-              inputmode="decimal" aria-label="Maximum du score d’extrême droite en pourcent" />
-            <span>%</span>
-          </span>
+          <span class="vote-input-wrap"><input class="vote-number" id="vote-max-number" type="number"
+            min="${MINIMUM_MAX}" max="${MAXIMUM_MAX}" step="${MAX_STEP}" value="${DEFAULT_MAX}"
+            inputmode="decimal" aria-label="Maximum du score d’extrême droite en pourcent" /><span>%</span></span>
         </label>
         <input class="vote-range" id="vote-max-range" type="range"
           min="${MINIMUM_MAX}" max="${MAXIMUM_MAX}" step="${MAX_STEP}" value="${DEFAULT_MAX}"
           aria-label="Curseur du maximum du score d’extrême droite" />
-        <p class="vote-status" role="status" aria-live="polite">
-          Communes avec un score d’extrême droite &lt; ${DEFAULT_MAX} %.
-        </p>
+        <p class="vote-status" role="status" aria-live="polite">Communes avec un score d’extrême droite &lt; ${DEFAULT_MAX} %.</p>
       </div>`);
 
     const toggle = card.querySelector('.switch input');
@@ -37,46 +32,54 @@ export const voteFilter = {
     const range = card.querySelector('.vote-range');
     const status = card.querySelector('.vote-status');
     let enabled = false;
-    let timer;
 
     const currentMaximum = () => Number(number.value);
-    const isValid = () => {
+    const validate = () => {
       const value = currentMaximum();
-      return Number.isFinite(value) && value >= MINIMUM_MAX && value <= MAXIMUM_MAX;
+      const valid = Number.isFinite(value) && value >= MINIMUM_MAX && value <= MAXIMUM_MAX;
+      number.setCustomValidity(valid ? '' : `Saisissez une valeur entre ${MINIMUM_MAX} et ${MAXIMUM_MAX} %.`);
+      if (!valid) status.textContent = `Le maximum doit être compris entre ${MINIMUM_MAX} et ${MAXIMUM_MAX} %.`;
+      return valid;
     };
     const publish = () => {
+      if (!validate()) return enabled ? false : true;
       const maximum = currentMaximum();
-      const valid = isValid();
-      number.setCustomValidity(valid ? '' : `Saisissez une valeur entre ${MINIMUM_MAX} et ${MAXIMUM_MAX} %.`);
-      if (!valid) {
-        status.textContent = `Le maximum doit être compris entre ${MINIMUM_MAX} et ${MAXIMUM_MAX} %.`;
-        return;
-      }
       range.value = String(maximum);
-      status.textContent = `Communes avec un score d’extrême droite < ${maximum} %${enabled ? ' · mise à jour des zones…' : ' · critère désactivé'}`;
-      if (enabled) criteriaOverlay.setCriterion('vote', { enabled: true, max: maximum });
-    };
-    const schedule = () => {
-      clearTimeout(timer);
-      timer = setTimeout(publish, 500);
+      if (!enabled) {
+        status.textContent = `Communes avec un score d’extrême droite < ${maximum} % · critère désactivé`;
+        return true;
+      }
+      criteriaOverlay.stageCriterion('vote', { enabled: true, max: maximum });
+      status.textContent = `Modification en attente : score < ${maximum} %.`;
+      return true;
     };
     const sync = (source) => {
       const target = source === number ? range : number;
       target.value = source.value;
-      schedule();
+      return publish();
     };
 
-    number.addEventListener('input', () => sync(number));
-    range.addEventListener('input', () => sync(range));
-    toggle.addEventListener('change', () => {
-      enabled = toggle.checked;
-      card.classList.toggle('is-active', enabled);
-      if (enabled) {
-        publish();
-      } else {
-        criteriaOverlay.setCriterion('vote', { enabled: false });
-        status.textContent = `Critère d’extrême droite désactivé (seuil ${currentMaximum()} %).`;
-      }
-    });
+    return {
+      input(event) {
+        if (event.target !== number && event.target !== range) return true;
+        return sync(event.target);
+      },
+      toggle(checked) {
+        enabled = checked;
+        toggle.checked = checked;
+        if (!enabled) {
+          criteriaOverlay.stageCriterion('vote', { enabled: false });
+          status.textContent = `Critère d’extrême droite désactivé (seuil ${currentMaximum()} %).`;
+          return true;
+        }
+        if (!validate()) {
+          enabled = false;
+          toggle.checked = false;
+          criteriaOverlay.stageCriterion('vote', { enabled: false });
+          return true;
+        }
+        return publish();
+      },
+    };
   },
 };

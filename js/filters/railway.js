@@ -12,78 +12,75 @@ export const railwayFilter = {
 
   mount({ card, criteriaOverlay }) {
     card.querySelector('.filter-placeholder').remove();
-    card.insertAdjacentHTML('beforeend',
-      '<div class="railway-controls">' +
-        '<label class="railway-field" for="railway-radius-number">' +
-          '<span>Rayon maximal</span>' +
-          '<span class="railway-input-wrap">' +
-            '<input class="railway-number" id="railway-radius-number" type="number"' +
-              ' min="' + MINIMUM_RADIUS_KM + '" max="' + MAXIMUM_RADIUS_KM + '" step="1"' +
-              ' value="' + DEFAULT_RADIUS_KM + '" inputmode="numeric"' +
-              ' aria-label="Rayon maximal autour d’une gare en kilomètres" />' +
-            '<span>km</span>' +
-          '</span>' +
-        '</label>' +
-        '<input class="railway-range" id="railway-radius" type="range"' +
-          ' min="' + MINIMUM_RADIUS_KM + '" max="' + MAXIMUM_RADIUS_KM + '" step="' + RADIUS_STEP_KM + '"' +
-          ' value="' + DEFAULT_RADIUS_KM + '"' +
-          ' aria-label="Rayon maximal autour d’une gare en kilomètres" />' +
-        '<p class="railway-status" role="status" aria-live="polite">' +
-          'Activez le critère pour afficher les zones à ' + DEFAULT_RADIUS_KM + ' km ou moins d’une gare.' +
-        '</p>' +
-      '</div>');
+    card.insertAdjacentHTML('beforeend', `
+      <div class="railway-controls">
+        <label class="railway-field" for="railway-radius-number">
+          <span>Rayon maximal</span>
+          <span class="railway-input-wrap"><input class="railway-number" id="railway-radius-number" type="number"
+            min="${MINIMUM_RADIUS_KM}" max="${MAXIMUM_RADIUS_KM}" step="${RADIUS_STEP_KM}" value="${DEFAULT_RADIUS_KM}"
+            inputmode="numeric" aria-label="Rayon maximal autour d’une gare en kilomètres" /><span>km</span></span>
+        </label>
+        <input class="railway-range" id="railway-radius" type="range"
+          min="${MINIMUM_RADIUS_KM}" max="${MAXIMUM_RADIUS_KM}" step="${RADIUS_STEP_KM}" value="${DEFAULT_RADIUS_KM}"
+          aria-label="Curseur du rayon maximal autour d’une gare" />
+        <p class="railway-status" role="status" aria-live="polite">Activez le critère pour afficher les zones à ${DEFAULT_RADIUS_KM} km ou moins d’une gare.</p>
+      </div>`);
 
     const toggle = card.querySelector('.switch input');
     const radiusInput = card.querySelector('.railway-range');
     const radiusNumber = card.querySelector('.railway-number');
     const status = card.querySelector('.railway-status');
     let enabled = false;
-    let updateTimer;
 
     const radius = () => Number(radiusInput.value);
     const isValidRadius = (value) =>
       Number.isInteger(value) && value >= MINIMUM_RADIUS_KM && value <= MAXIMUM_RADIUS_KM;
+    const validate = () => {
+      const value = radius();
+      const valid = isValidRadius(value);
+      radiusNumber.setCustomValidity(valid ? '' : 'Saisissez un nombre entier compris entre 1 et 50 km.');
+      if (!valid) status.textContent = 'Saisissez un nombre entier compris entre 1 et 50 km.';
+      return valid;
+    };
     const publish = () => {
+      if (!enabled) {
+        validate();
+        return true;
+      }
+      if (!validate()) return false;
       const radiusKm = radius();
       radiusNumber.value = String(radiusKm);
-      radiusNumber.setCustomValidity('');
-      if (enabled) {
-        criteriaOverlay.setCriterion('railway', { enabled: true, radiusKm });
-        status.textContent = 'Chargement des tuiles dans un rayon de ' + radiusKm + ' km…';
-      }
+      criteriaOverlay.stageCriterion('railway', { enabled: true, radiusKm });
+      status.textContent = `Modification en attente : rayon de ${radiusKm} km.`;
+      return true;
+    };
+    const syncBound = (source) => {
+      if (source === radiusInput) radiusNumber.value = String(radius());
+      else radiusInput.value = radiusNumber.value;
+      return publish();
     };
 
-    radiusInput.addEventListener('input', () => {
-      radiusNumber.value = String(radius());
-      clearTimeout(updateTimer);
-      updateTimer = setTimeout(publish, 500);
-    });
-
-    radiusNumber.addEventListener('input', () => {
-      const value = Number(radiusNumber.value);
-      const valid = isValidRadius(value);
-      radiusNumber.setCustomValidity(
-        valid ? '' : 'Saisissez un nombre entier compris entre 1 et 50 km.',
-      );
-      if (!valid) {
-        status.textContent = 'Le rayon doit être un nombre entier compris entre 1 et 50 km.';
-        return;
-      }
-
-      radiusInput.value = String(value);
-      clearTimeout(updateTimer);
-      updateTimer = setTimeout(publish, 500);
-    });
-
-    toggle.addEventListener('change', () => {
-      enabled = toggle.checked;
-      card.classList.toggle('is-active', enabled);
-      if (!enabled) {
-        criteriaOverlay.setCriterion('railway', { enabled: false });
-        status.textContent = 'Critère ferroviaire désactivé.';
-        return;
-      }
-      publish();
-    });
+    return {
+      input(event) {
+        if (event.target !== radiusInput && event.target !== radiusNumber) return true;
+        return syncBound(event.target);
+      },
+      toggle(checked) {
+        enabled = checked;
+        toggle.checked = checked;
+        if (!enabled) {
+          criteriaOverlay.stageCriterion('railway', { enabled: false });
+          status.textContent = 'Critère ferroviaire désactivé.';
+          return true;
+        }
+        if (!validate()) {
+          enabled = false;
+          toggle.checked = false;
+          criteriaOverlay.stageCriterion('railway', { enabled: false });
+          return true;
+        }
+        return publish();
+      },
+    };
   },
 };

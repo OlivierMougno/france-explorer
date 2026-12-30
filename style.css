@@ -41,3 +41,11 @@
 .apl-field>span:first-child{min-width:0}
 .apl-number{width:64px}
 @media(max-width:599px){.filter-list{grid-template-columns:minmax(0,1fr)}}
+.filter-pending-indicator{display:none;flex:0 0 auto;width:8px;height:8px;margin-left:auto;border-radius:50%;background:#d39a45}
+.filter-card.is-pending .filter-pending-indicator{display:block}
+.filter-card.is-pending{border-color:#e2c48f}
+.apply-filters{position:absolute;z-index:460;left:50%;bottom:24px;transform:translateX(-50%);padding:10px 16px;border:1px solid #287458;border-radius:8px;background:#287458;color:#fff;font:600 12px 'DM Sans',sans-serif;cursor:pointer;box-shadow:0 3px 14px #263a2d1a}
+.apply-filters:hover:not(:disabled){background:#1f5d45}
+.apply-filters:focus-visible{outline:2px solid #287458;outline-offset:3px}
+.apply-filters:disabled{cursor:default;opacity:.55;background:#f6f7f2;color:#75817b;border-color:#dfe5df;box-shadow:none}
+@media(max-width:760px){.apply-filters{bottom:12px}}

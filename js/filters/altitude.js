@@ -30,67 +30,58 @@ export const altitudeFilter = {
     const rangeInputs = [...card.querySelectorAll('.altitude-range')];
     const status = card.querySelector('.altitude-status');
     let enabled = false;
-    let renderTimer;
 
     const currentRange = () => ({
       minimum: Number(card.querySelector('[data-bound="min"].altitude-number').value),
       maximum: Number(card.querySelector('[data-bound="max"].altitude-number').value),
     });
-
     const validateRange = () => {
       const { minimum, maximum } = currentRange();
       const valid = Number.isFinite(minimum) && Number.isFinite(maximum) && minimum <= maximum;
       numberInputs.forEach((input) => input.setCustomValidity(valid ? '' : 'Le minimum doit être inférieur ou égal au maximum.'));
-      status.textContent = valid
-        ? enabled ? `Zones affichées entre ${minimum} et ${maximum} m.` : `Prêt : ${minimum} à ${maximum} m.`
-        : 'Le minimum doit être inférieur ou égal au maximum.';
+      if (!valid) status.textContent = 'Le minimum doit être inférieur ou égal au maximum.';
       return valid;
     };
-
-    const renderRange = () => {
-      if (!enabled || !validateRange()) return;
+    const publish = () => {
+      if (!enabled) {
+        validateRange();
+        return true;
+      }
+      if (!validateRange()) return false;
       const { minimum, maximum } = currentRange();
-      criteriaOverlay.setCriterion('altitude', { enabled: true, minimum, maximum });
-      status.textContent = `Zones affichées entre ${minimum} et ${maximum} m.`;
+      criteriaOverlay.stageCriterion('altitude', { enabled: true, minimum, maximum });
+      status.textContent = `Modification en attente : ${minimum} à ${maximum} m.`;
+      return true;
     };
-
-    const scheduleRender = () => {
-      validateRange();
-      clearTimeout(renderTimer);
-      renderTimer = setTimeout(renderRange, 500);
-    };
-
     const syncBound = (source) => {
       const bound = source.dataset.bound;
-      const sameBoundInputs = [...numberInputs, ...rangeInputs].filter((input) => input.dataset.bound === bound);
-      sameBoundInputs.forEach((input) => { input.value = source.value; });
-      scheduleRender();
+      [...numberInputs, ...rangeInputs]
+        .filter((input) => input !== source && input.dataset.bound === bound)
+        .forEach((input) => { input.value = source.value; });
+      return publish();
     };
 
-    numberInputs.forEach((input) => input.addEventListener('input', () => syncBound(input)));
-    rangeInputs.forEach((input) => input.addEventListener('input', () => syncBound(input)));
-
-    toggle.addEventListener('change', async () => {
-      enabled = toggle.checked;
-      card.classList.toggle('is-active', enabled);
-
-      if (!enabled) {
-        criteriaOverlay.setCriterion('altitude', { enabled: false });
-        status.textContent = 'Critère d’altitude désactivé.';
-        return;
-      }
-
-      if (!validateRange()) {
-        toggle.checked = false;
-        enabled = false;
-        card.classList.remove('is-active');
-        criteriaOverlay.setCriterion('altitude', { enabled: false });
-        return;
-      }
-
-      const { minimum, maximum } = currentRange();
-      status.textContent = 'Chargement des tuiles d’altitude…';
-      criteriaOverlay.setCriterion('altitude', { enabled: true, minimum, maximum });
-    });
+    return {
+      input(event) {
+        if (!numberInputs.includes(event.target) && !rangeInputs.includes(event.target)) return true;
+        return syncBound(event.target);
+      },
+      toggle(checked) {
+        enabled = checked;
+        toggle.checked = checked;
+        if (!enabled) {
+          criteriaOverlay.stageCriterion('altitude', { enabled: false });
+          status.textContent = 'Critère d’altitude désactivé.';
+          return true;
+        }
+        if (!validateRange()) {
+          enabled = false;
+          toggle.checked = false;
+          criteriaOverlay.stageCriterion('altitude', { enabled: false });
+          return true;
+        }
+        return publish();
+      },
+    };
   },
 };

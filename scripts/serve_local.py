@@ -9,15 +9,15 @@ from io import BytesIO
 import mimetypes
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from threading import Lock
+from threading import BoundedSemaphore, Lock
 from urllib.parse import parse_qs, unquote, urlsplit
 
 try:
     from .weather_index import VARIABLES as CLIMATE_VARIABLES
-    from .weather_index import climate_index, climate_pixels, france_tile_mask
+    from .weather_index import climate_index, climate_pixels, climate_pixels_from_points, france_tile_mask
 except ImportError:  # Running this file directly from the scripts directory.
     from weather_index import VARIABLES as CLIMATE_VARIABLES
-    from weather_index import climate_index, climate_pixels, france_tile_mask
+    from weather_index import climate_index, climate_pixels, climate_pixels_from_points, france_tile_mask
 
 try:
     from .point_info import calculate_point_info
@@ -83,6 +83,41 @@ _WATERFALL_FEATURES = None
 _WATERFALL_DESCRIBED_FEATURES = None
 _STATION_TREE_LOCK = Lock()
 _WATERFALL_TREE_LOCK = Lock()
+DEFAULT_MAX_WORKERS = 2
+
+
+class BoundedThreadingHTTPServer(ThreadingHTTPServer):
+    """HTTP server with a bounded number of active requests."""
+
+    def __init__(self, server_address, handler_class, max_workers: int = DEFAULT_MAX_WORKERS):
+        if max_workers < 1:
+            raise ValueError("max_workers doit être au moins égal à 1")
+        self._request_slots = BoundedSemaphore(max_workers)
+        super().__init__(server_address, handler_class)
+
+
+class BoundedRequestHandler(BaseHTTPRequestHandler):
+    """Limit request work without holding a slot while a connection is idle."""
+
+    def parse_request(self):
+        if not super().parse_request():
+            return False
+        slots = getattr(self.server, "_request_slots", None)
+        if slots is not None:
+            slots.acquire()
+            self._request_slot_acquired = True
+        return True
+
+    def handle_one_request(self):
+        self._request_slot_acquired = False
+        try:
+            super().handle_one_request()
+        except (BrokenPipeError, ConnectionAbortedError, ConnectionResetError):
+            self.close_connection = True
+        finally:
+            if self._request_slot_acquired:
+                self.server._request_slots.release()
+                self._request_slot_acquired = False
 
 
 def render_altitude_tile(zoom: int, x: int, y: int, minimum: float, maximum: float) -> bytes:
@@ -203,18 +238,49 @@ def initialize_spatial_indexes() -> None:
     apl_index()
 
 
+def _distance_mask_from_points(tree, points, radius_m: float):
+    distances, _ = tree.query(points, k=1, p=2, workers=1)
+    return distances <= radius_m
+
+
 def railway_distance_mask(tree, x_l93, y_l93, radius_m: float):
     """Return whether each metric coordinate is within the inclusive radius."""
     import numpy as np
 
     points = np.column_stack((x_l93, y_l93))
-    distances, _ = tree.query(points, k=1, p=2, workers=1)
-    return distances <= radius_m
+    return _distance_mask_from_points(tree, points, radius_m)
 
 
 def waterfall_distance_mask(tree, x_l93, y_l93, radius_m: float):
     """Return whether metric coordinates are within the cascade radius."""
     return railway_distance_mask(tree, x_l93, y_l93, radius_m)
+
+
+def _read_vrt_window(raster, window, destination, chunk_size: int = 64) -> None:
+    """Read a VRT window in chunks without changing its resampling grid."""
+    from rasterio.enums import Resampling
+    from rasterio.windows import Window
+
+    if chunk_size <= 0:
+        raise ValueError("chunk_size doit être positif")
+    rows, columns = destination.shape
+    for row_start in range(0, rows, chunk_size):
+        row_end = min(rows, row_start + chunk_size)
+        for column_start in range(0, columns, chunk_size):
+            column_end = min(columns, column_start + chunk_size)
+            chunk_window = Window(
+                window.col_off + window.width * column_start / columns,
+                window.row_off + window.height * row_start / rows,
+                window.width * (column_end - column_start) / columns,
+                window.height * (row_end - row_start) / rows,
+            )
+            destination[row_start:row_end, column_start:column_end] = raster.read(
+                1,
+                window=chunk_window,
+                out_shape=(row_end - row_start, column_end - column_start),
+                resampling=Resampling.nearest,
+                masked=False,
+            )
 
 
 def render_criteria_tile(
@@ -273,7 +339,10 @@ def render_criteria_tile(
         "solar": (solar_active, solar_min, solar_max),
         "temperature": (temperature_active, temperature_min, temperature_max),
     }
-    climate_active = any(active for active, _, _ in climate_ranges.values())
+    active_climate_variables = tuple(
+        name for name, (active, _, _) in climate_ranges.items() if active
+    )
+    climate_active = bool(active_climate_variables)
     needs_existing_criteria = altitude_active or railway_active or waterfall_active
     values = None
     if needs_existing_criteria:
@@ -300,12 +369,10 @@ def render_criteria_tile(
                         overlap_left, overlap_bottom, overlap_right, overlap_top,
                         transform=raster.transform,
                     )
-                    values[row_start:row_end, column_start:column_end] = raster.read(
-                        1,
-                        window=window,
-                        out_shape=(row_end - row_start, column_end - column_start),
-                        resampling=Resampling.nearest,
-                        masked=False,
+                    _read_vrt_window(
+                        raster,
+                        window,
+                        values[row_start:row_end, column_start:column_end],
                     )
         admissible = np.isfinite(values) & (values != no_data)
     else:
@@ -327,23 +394,23 @@ def render_criteria_tile(
         x_l93, y_l93 = transform(
             "EPSG:3857",
             "EPSG:2154",
-            web_x.ravel().tolist(),
-            web_y.ravel().tolist(),
+            web_x.ravel(),
+            web_y.ravel(),
         )
         x_l93 = np.asarray(x_l93)
         y_l93 = np.asarray(y_l93)
+        points = np.column_stack((x_l93, y_l93))
 
     if railway_active:
-        near_station = railway_distance_mask(
-            station_tree(), x_l93, y_l93, radius_m,
+        near_station = _distance_mask_from_points(
+            station_tree(), points, radius_m,
         ).reshape((256, 256))
         admissible &= near_station
 
     if waterfall_active:
-        near_waterfall = waterfall_distance_mask(
+        near_waterfall = _distance_mask_from_points(
             waterfall_described_tree() if waterfall_described_only else waterfall_tree(),
-            x_l93,
-            y_l93,
+            points,
             waterfall_radius_m,
         ).reshape((256, 256))
         admissible &= near_waterfall
@@ -362,7 +429,9 @@ def render_criteria_tile(
 
     rgba = np.zeros((256, 256, 4), dtype=np.uint8)
     if climate_active:
-        climate_values, climate_valid, _ = climate_pixels(climate_index(), x_l93, y_l93)
+        climate_values, climate_valid, _ = climate_pixels_from_points(
+            climate_index(), points, variables=active_climate_variables,
+        )
         climate_valid = climate_valid.reshape((256, 256))
         visible = admissible & climate_valid
         for variable, (active, lower, upper) in climate_ranges.items():
@@ -377,7 +446,7 @@ def render_criteria_tile(
     return output.getvalue()
 
 
-class RangeFileHandler(BaseHTTPRequestHandler):
+class RangeFileHandler(BoundedRequestHandler):
     """Minimal static handler supporting one RFC 7233 byte range per request."""
 
     protocol_version = "HTTP/1.1"
@@ -560,6 +629,13 @@ class RangeFileHandler(BaseHTTPRequestHandler):
         """Keep API error details in UTF-8 instead of a Latin-1 reason phrase."""
         self._send_json({"error": message}, status=status)
 
+    def _write_chunk(self, chunk: bytes) -> bool:
+        try:
+            self.wfile.write(chunk)
+            return True
+        except (BrokenPipeError, ConnectionAbortedError, ConnectionResetError):
+            return False
+
     def _send_json(self, payload: dict, status: int = 200) -> None:
         body = json.dumps(payload, ensure_ascii=False, allow_nan=False).encode("utf-8")
         self.send_response(status)
@@ -567,15 +643,15 @@ class RangeFileHandler(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Cache-Control", "no-store")
         self.end_headers()
-        self.wfile.write(body)
+        self._write_chunk(body)
 
     def _send_png(self, body: bytes) -> None:
         self.send_response(200)
         self.send_header("Content-Type", "image/png")
         self.send_header("Content-Length", str(len(body)))
-        self.send_header("Cache-Control", "no-store")
+        self.send_header("Cache-Control", "private, max-age=3600")
         self.end_headers()
-        self.wfile.write(body)
+        self._write_chunk(body)
 
     def _send_file(self, include_body: bool) -> None:
         relative = unquote(urlsplit(self.path).path).lstrip("/") or "index.html"
@@ -632,7 +708,8 @@ class RangeFileHandler(BaseHTTPRequestHandler):
                     chunk = file.read(min(1024 * 1024, remaining))
                     if not chunk:
                         break
-                    self.wfile.write(chunk)
+                    if not self._write_chunk(chunk):
+                        return
                     remaining -= len(chunk)
 
     def log_message(self, format: str, *args: object) -> None:
@@ -647,8 +724,13 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8000)
+    parser.add_argument("--max-workers", type=int, default=DEFAULT_MAX_WORKERS)
     args = parser.parse_args()
-    server = ThreadingHTTPServer((args.host, args.port), RangeFileHandler)
+    if args.max_workers < 1:
+        parser.error("--max-workers doit être au moins égal à 1")
+    server = BoundedThreadingHTTPServer(
+        (args.host, args.port), RangeFileHandler, max_workers=args.max_workers,
+    )
     print(f"France Explorer : http://{args.host}:{args.port}/ (Ctrl+C pour arrêter)")
     try:
         initialize_spatial_indexes()

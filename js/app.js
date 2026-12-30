@@ -6,16 +6,50 @@ import { filterDefinitions } from './filters/index.js';
 const filterList = document.querySelector('#filter-list');
 const activeCount = document.querySelector('#filter-count');
 const resultSummary = document.querySelector('#result-summary');
+const applyButton = document.querySelector('#apply-filters');
+const cards = new Map();
+const invalidFilters = new Set();
+let latestSnapshot = null;
+let criteriaOverlay;
+
+const summaryFor = (criteria) => {
+  const count = Object.values(criteria).filter((criterion) => criterion.enabled).length;
+  if (!count) return 'La carte est prête à explorer.';
+  return count > 1
+    ? 'Intersection des critères géographiques actifs.'
+    : 'Un critère géographique est actif.';
+};
+
+const updateActiveCount = (criteria) => {
+  const count = Object.values(criteria).filter((criterion) => criterion.enabled).length;
+  activeCount.textContent = count + ' actif' + (count > 1 ? 's' : '');
+};
+
+const refreshApplyButton = () => {
+  if (applyButton) {
+    applyButton.disabled = invalidFilters.size > 0 || !criteriaOverlay?.hasPendingChanges();
+  }
+};
+
+const syncDraft = (snapshot) => {
+  latestSnapshot = snapshot;
+  updateActiveCount(snapshot.applied);
+  for (const [name, card] of cards) {
+    card.classList.toggle('is-pending', snapshot.changedCriteria.includes(name));
+    card.classList.toggle('is-active', snapshot.draft[name].enabled);
+  }
+  if (applyButton) applyButton.disabled = invalidFilters.size > 0 || !snapshot.pending;
+  resultSummary.textContent = snapshot.pending
+    ? 'Modifications en attente d’application.'
+    : summaryFor(snapshot.applied);
+};
+
 const map = createMap('map');
-const state = new Map(filterDefinitions.map((filter) => [filter.id, false]));
-const criteriaOverlay = createCriteriaOverlay(map, {
-  onStateChange(criteria) {
-    for (const [name, criterion] of Object.entries(criteria)) state.set(name, criterion.enabled);
-    const count = [...state.values()].filter(Boolean).length;
-    activeCount.textContent = count + ' actif' + (count > 1 ? 's' : '');
-    resultSummary.textContent = count
-      ? count > 1 ? 'Intersection des critères géographiques actifs.' : 'Un critère géographique est actif.'
-      : 'La carte est prête à explorer.';
+criteriaOverlay = createCriteriaOverlay(map, {
+  onDraftChange: syncDraft,
+  onAppliedChange(applied) {
+    updateActiveCount(applied);
+    if (!latestSnapshot?.pending) resultSummary.textContent = summaryFor(applied);
   },
   onTileLoad(criteria) {
     if (criteria.altitude.enabled) {
@@ -89,13 +123,15 @@ const criteriaOverlay = createCriteriaOverlay(map, {
   },
 });
 
-createPointInspector(map, {
-  getWaterfallDescribedOnly: () => criteriaOverlay.getState().waterfall.describedOnly,
-  getAplUnder62Only: () => document.querySelector('.apl-under62')?.checked === true,
+applyButton?.addEventListener('click', () => {
+  if (invalidFilters.size === 0) criteriaOverlay.applyCriteria();
 });
 
-// Every criterion owns its metadata and UI. Its data logic can be added later
-// without coupling it to the other criteria or the map implementation.
+createPointInspector(map, {
+  getWaterfallDescribedOnly: () => criteriaOverlay.getAppliedState().waterfall.describedOnly,
+  getAplUnder62Only: () => criteriaOverlay.getAppliedState().apl.under62,
+});
+
 filterDefinitions.forEach((filter) => {
   const card = document.createElement('article');
   card.className = 'filter-card';
@@ -106,23 +142,38 @@ filterDefinitions.forEach((filter) => {
         <span class="filter-icon" aria-hidden="true">${filter.iconSvg || filter.icon}</span>
         <span>${filter.label}</span>
       </div>
+      <span class="filter-pending-indicator" title="Modification non appliquée" aria-label="Modification non appliquée"></span>
       <label class="switch">
         <input type="checkbox" aria-labelledby="${titleId}" />
         <span class="switch-track" aria-hidden="true"></span>
       </label>
     </div>
     <p class="filter-placeholder">${filter.description}</p>`;
+  cards.set(filter.id, card);
 
-  const checkbox = card.querySelector('input');
-  checkbox.addEventListener('change', () => {
-    state.set(filter.id, checkbox.checked);
-    card.classList.toggle('is-active', checkbox.checked);
-    const count = [...state.values()].filter(Boolean).length;
-    activeCount.textContent = `${count} actif${count > 1 ? 's' : ''}`;
-    resultSummary.textContent = count
-      ? `${count} critère${count > 1 ? 's' : ''} sélectionné${count > 1 ? 's' : ''} · données à venir`
-      : 'La carte est prête à explorer.';
-  });
-  filter.mount?.({ card, map, criteriaOverlay });
+  const controller = filter.mount?.({ card, criteriaOverlay });
+  if (controller) {
+    card.addEventListener('input', (event) => {
+      const valid = controller.input?.(event);
+      if (valid === false) invalidFilters.add(filter.id);
+      else invalidFilters.delete(filter.id);
+      refreshApplyButton();
+    });
+    card.addEventListener('change', (event) => {
+      const valid = event.target.matches('.switch input')
+        ? controller.toggle?.(event.target.checked, event)
+        : controller.change?.(event);
+      if (valid === false) invalidFilters.add(filter.id);
+      else invalidFilters.delete(filter.id);
+      refreshApplyButton();
+    });
+  }
   filterList.append(card);
+});
+
+syncDraft({
+  draft: criteriaOverlay.getDraftState(),
+  applied: criteriaOverlay.getAppliedState(),
+  pending: criteriaOverlay.hasPendingChanges(),
+  changedCriteria: criteriaOverlay.getPendingCriteria(),
 });

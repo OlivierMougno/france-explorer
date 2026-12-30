@@ -292,7 +292,7 @@ class VoteHttpTests(unittest.TestCase):
             with urlopen(self.base_url + path, timeout=10) as response:
                 self.assertEqual(response.status, 200)
                 self.assertEqual(response.headers.get_content_type(), "image/png")
-                self.assertEqual(response.headers.get("Cache-Control"), "no-store")
+                self.assertEqual(response.headers.get("Cache-Control"), "private, max-age=3600")
                 response.read()
         return render
 
