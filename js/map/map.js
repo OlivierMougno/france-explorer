@@ -27,6 +27,7 @@ export function createMap(elementId) {
 
   // These bounds include Corsica and leave enough margin for Leaflet controls.
   map.fitBounds([[41.25, -5.25], [51.25, 9.75]], { padding: [24, 24] });
+  map.setZoom(map.getZoom() + 1);
 
   // Leaflet listens to window resize by default. Also watch the actual map
   // element so layout changes (for example the responsive sidebar) are covered.

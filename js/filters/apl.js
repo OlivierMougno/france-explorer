@@ -31,16 +31,15 @@ export const aplFilter = {
         <input class="apl-range" data-bound="min" type="range" min="${APL_MIN}" max="${APL_MAX}" step="${APL_STEP}" value="${APL_DEFAULT_MIN}" aria-label="Curseur APL minimum" />
         <input class="apl-range" data-bound="max" type="range" min="${APL_MIN}" max="${APL_MAX}" step="${APL_STEP}" value="${APL_DEFAULT_MAX}" aria-label="Curseur APL maximum" />
         <label class="apl-under62-toggle"><input class="apl-under62" type="checkbox" /> <span>Prendre en compte seulement les médecins ≤ 62 ans</span></label>
-        <label class="apl-info">
-          <input class="apl-info-checkbox" type="checkbox" aria-label="Afficher l’explication de l’APL" />
-          <span class="apl-info-trigger">Explication APL</span>
-          <span class="apl-info-panel" role="tooltip">
+        <div class="apl-info">
+          <span class="apl-info-trigger" tabindex="0" aria-describedby="apl-info-panel">Explication APL <span class="apl-info-icon" aria-hidden="true">i</span></span>
+          <span class="apl-info-panel" id="apl-info-panel" role="tooltip">
             <strong>APL : consultations/visites accessibles par habitant standardisé.</strong>
             <span>&lt; 2,5 : Sous-doté · 2,5 à 4 : Moyennement doté · &gt; 4 : Suffisamment doté.</span>
             <span>Le seuil de 62 ans correspond à l’âge légal de la retraite en France.</span>
             <span>Source : Drees, chiffres 2024.</span>
           </span>
-        </label>
+        </div>
         <p class="apl-means">Moyenne par habitant : calcul…</p>
         <p class="apl-status" role="status" aria-live="polite">Plage complète : 0–10.</p>
       </div>`);

@@ -116,6 +116,21 @@ export function createPointInspector(map, {
     ));
   };
 
+  const positionPopup = (popup, latlng) => {
+    const element = popup.getElement();
+    if (!element) return;
+    const point = map.latLngToContainerPoint(latlng);
+    const mapHeight = map.getSize().y || container.clientHeight;
+    const height = element.offsetHeight;
+    const requiredHeight = height + 28;
+    const spaceAbove = point.y;
+    const spaceBelow = mapHeight - point.y;
+    const placeBelow = spaceAbove < requiredHeight && (spaceBelow >= requiredHeight || spaceBelow > spaceAbove);
+    element.classList.toggle('point-inspector-popup--below', placeBelow);
+    popup.options.offset = placeBelow ? [0, height + 12] : [0, 7];
+    popup.update();
+  };
+
   const openInspector = (event) => {
     if (!event.latlng) return;
     closeInspector();
@@ -140,6 +155,7 @@ export function createPointInspector(map, {
       minWidth: 250,
     }).setLatLng(event.latlng).setContent(content).openOn(map);
     currentPopup = popup;
+    positionPopup(popup, event.latlng);
     popup.on('remove', () => {
       if (currentPopup === popup) {
         currentPopup = null;
@@ -162,6 +178,7 @@ export function createPointInspector(map, {
       .then((data) => {
         if (sequence !== requestSequence || controller.signal.aborted) return;
         renderPoint(content, data);
+        positionPopup(popup, event.latlng);
       })
       .catch((error) => {
         if (error.name === 'AbortError' || sequence !== requestSequence) return;
@@ -169,6 +186,7 @@ export function createPointInspector(map, {
         content.classList.remove('is-loading');
         content.classList.add('is-error');
         content.textContent = `Impossible de calculer les données : ${error.message}`;
+        positionPopup(popup, event.latlng);
       });
   };
 
