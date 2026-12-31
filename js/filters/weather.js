@@ -1,11 +1,11 @@
 const METRICS = {
   precipitationLiquid: {
-    id: 'precipitation_liquid', label: 'Précipitations liquides moyennes annuelles', unit: 'mm/an',
+    id: 'precipitation_liquid', label: 'Pluie moyenne annuelle', unit: 'mm/an',
     minimum: 354.12, maximum: 2114.52, step: 0.01,
     nationalMean: 872.87,
   },
   precipitationSolid: {
-    id: 'precipitation_solid', label: 'Précipitations solides moyennes annuelles', unit: 'mm/an',
+    id: 'precipitation_solid', label: 'Neige moyenne annuelle', unit: 'mm/an',
     minimum: 0.0, maximum: 1873.02, step: 0.01,
     nationalMean: 38.07,
   },
